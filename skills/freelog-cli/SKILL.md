@@ -57,7 +57,7 @@ gh skill install . freelog-cli --from-local --agent codex --scope user
 远端安装前，确认目标 tag 或提交已包含 `skills/freelog-cli/SKILL.md`，并且当前账号可读取仓库。将占位符替换为实际存在、与目标 CLI 匹配的 tag 或提交 SHA：
 
 ```sh
-gh skill install freelogfe/freelog-runtime-cli freelog-cli --pin <tag-or-commit> --agent codex --scope user
+gh skill install freelog-community/freelog-cli freelog-cli --pin "<tag-or-commit>" --agent codex --scope user
 ```
 
 `--pin` 将 Skill 固定在指定的 Git tag 或提交，常规更新会跳过它。升级到另一个固定版本时，重新安装并指定新的 tag 或提交。
