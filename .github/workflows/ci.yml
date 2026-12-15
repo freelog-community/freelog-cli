@@ -1,0 +1,209 @@
+name: Quality
+
+# CI is paused by policy; diagnostics run only when explicitly requested.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-quality:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.15.0
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      # 无真实凭据，无 dev 写入，无 npm publish；检查本身也包含负例测试。
+      - name: Offline quality gates
+        run: pnpm verify:source
+
+  portable-package:
+    name: Pack one portable CLI
+    needs: [offline-quality]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.15.0
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build and pack once
+        run: |
+          pnpm build
+          mkdir -p .artifacts/portable-input
+          npm pack ./packages/cli --ignore-scripts --pack-destination .artifacts/portable-input
+          node test/acceptance/portable-package-smoke.mjs make-manifest --input .artifacts/portable-input --source "${{ github.sha }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portable-package-${{ github.run_attempt }}
+          path: .artifacts/portable-input/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  portable-smoke:
+    name: Installed package / ${{ matrix.os }} / Node ${{ matrix.node }}
+    needs: [portable-package]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.15.0
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          package-manager-cache: false
+      - name: Install locked harness dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Restore pinned macOS PTY helper execution mode
+        if: runner.os == 'macOS'
+        run: node test/acceptance/prepare-macos-pty.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: portable-package-${{ github.run_attempt }}
+          path: .artifacts/portable-input
+      - name: Verify identical tarball and installed CLI
+        run: node test/acceptance/portable-package-smoke.mjs run --input .artifacts/portable-input --source "${{ github.sha }}" --runner "${{ matrix.os }}" --node "${{ matrix.node }}" --output ".artifacts/${{ matrix.os }}-node${{ matrix.node }}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: portable-report-${{ matrix.os }}-${{ matrix.node }}-${{ github.run_attempt }}
+          path: .artifacts/${{ matrix.os }}-node${{ matrix.node }}.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  quality-summary:
+    name: Quality summary
+    if: ${{ always() }}
+    needs: [offline-quality, portable-package, portable-smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          version: 10.15.0
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          package-manager-cache: false
+      - name: Install locked harness dependencies
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: portable-package-${{ github.run_attempt }}
+          path: .artifacts/portable-input
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: portable-report-*-${{ github.run_attempt }}
+          path: .artifacts/portable-reports
+          merge-multiple: true
+      - name: Require all six same-package results
+        env:
+          PORTABLE_RESULT: ${{ needs.portable-smoke.result }}
+        run: |
+          node --input-type=module -e "if (process.env.PORTABLE_RESULT !== 'success') throw new Error('Portable matrix aggregate is not success')"
+          node test/acceptance/portable-package-smoke.mjs summarize --input .artifacts/portable-input --source "${{ github.sha }}" --reports .artifacts/portable-reports --output .artifacts/portable-summary.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portable-summary-${{ github.run_attempt }}
+          path: .artifacts/portable-summary.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Require all matrix results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MATRIX_RESULT: ${{ needs.offline-quality.result }}
+        run: |
+          node --input-type=module <<'NODE'
+          const root = 'https://api.github.com/repos/freelog-community/freelog-cli';
+          const expected = ['ubuntu-latest / Node 22', 'ubuntu-latest / Node 24', 'windows-latest / Node 22',
+            'windows-latest / Node 24', 'macos-latest / Node 22', 'macos-latest / Node 24'];
+          const { GITHUB_RUN_ID: runId, GITHUB_RUN_ATTEMPT: attempt, GITHUB_TOKEN: token, MATRIX_RESULT: matrix } = process.env;
+          if (!/^[1-9][0-9]*$/.test(runId) || !/^[1-9][0-9]*$/.test(attempt) || matrix !== 'success') throw new Error('Matrix aggregate is not success');
+          const read = async (path) => {
+            const response = await fetch(root + path, { method: 'GET', redirect: 'error', signal: AbortSignal.timeout(15000),
+              headers: { accept: 'application/vnd.github+json', authorization: 'Bearer ' + token, 'x-github-api-version': '2022-11-28' } });
+            if (!response.ok) throw new Error('Matrix evidence HTTP ' + response.status);
+            return response.json();
+          };
+          const run = await read('/actions/runs/' + runId);
+          if (run.id !== Number(runId) || run.run_attempt !== Number(attempt)) throw new Error('Matrix run attempt changed');
+          const jobs = [];
+          let total;
+          for (let page = 1; page <= 20; page += 1) {
+            const payload = await read('/actions/runs/' + runId + '/attempts/' + attempt + '/jobs?per_page=100&page=' + page);
+            if (!Array.isArray(payload.jobs) || !Number.isSafeInteger(payload.total_count) || payload.total_count < 0
+              || (total !== undefined && total !== payload.total_count)) throw new Error('Invalid matrix pagination');
+            total = payload.total_count;
+            jobs.push(...payload.jobs);
+            if (jobs.length === total) break;
+            if (!payload.jobs.length || jobs.length > total) throw new Error('Incomplete matrix pagination');
+          }
+          if (jobs.length !== total || new Set(jobs.map((job) => job.id)).size !== jobs.length) throw new Error('Incomplete or duplicate matrix jobs');
+          const success = (item) => item.status === 'completed' && item.conclusion === 'success';
+          for (const name of expected) {
+            const matched = jobs.filter((job) => job.name === name);
+            const job = matched[0];
+            if (matched.length !== 1 || job.run_id !== Number(runId) || job.head_sha !== run.head_sha || !success(job)
+              || !['Install locked dependencies', 'Offline quality gates'].every((step) => Array.isArray(job.steps)
+                && job.steps.filter((item) => item.name === step && success(item)).length === 1)) throw new Error(name + ': matrix job or required step is non-success');
+          }
+          NODE

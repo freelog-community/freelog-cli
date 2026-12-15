@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "candidateFile": "待绑定真实候选的绝对路径",
+  "purpose": "release",
+  "sourceRevision": { "commit": "待绑定", "tree": "待绑定", "clean": true },
+  "sourceFingerprint": "待绑定",
+  "tarballSha512": "待绑定",
+  "planSha256": "待从冻结计划计算",
+  "acceptanceSha256": "待从真实验收报告计算",
+  "deliverySha256": "待从真实候选复核报告计算",
+  "createdAt": "待实际执行",
+  "tasks": [{ "id": "IMPLEMENT", "status": "TODO", "evidenceRefs": [], "reason": "示例，不是完成记录" }],
+  "deployments": [],
+  "browserCases": []
+}

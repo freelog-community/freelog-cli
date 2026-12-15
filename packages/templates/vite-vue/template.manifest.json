@@ -1,0 +1,21 @@
+{
+  "id": "vite-vue",
+  "npmName": "@freelog-cli/template-vite-vue",
+  "title": "Vite Vue（主题/插件共用）",
+  "tags": [
+    "runtime",
+    "theme",
+    "widget"
+  ],
+  "version": "4.0.0",
+  "runtimeVersions": [
+    "0.5"
+  ],
+  "freelogRuntimeRange": "^5.0.7",
+  "filePath": "dist",
+  "startCommand": "pnpm start",
+  "ejsIgnore": [
+    "**/public/**",
+    "**/node_modules/**"
+  ]
+}

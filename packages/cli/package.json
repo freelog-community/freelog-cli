@@ -1,0 +1,76 @@
+{
+  "name": "@freelog/cli",
+  "version": "1.0.0",
+  "description": "Freelog CLI for publishing and managing resources, themes, plugins and collections",
+  "keywords": [
+    "freelog",
+    "freelog-cli",
+    "cli",
+    "resource",
+    "theme",
+    "plugin",
+    "collection"
+  ],
+  "homepage": "https://github.com/freelog-community/freelog-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freelog-community/freelog-cli.git"
+  },
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bugs": {
+    "url": "https://github.com/freelog-community/freelog-cli/issues"
+  },
+  "bin": {
+    "freelog-cli": "./dist/bin/index.js"
+  },
+  "files": [
+    "LICENSE.thirdparty",
+    "dist/bin/index.js",
+    "dist/bin/index.js.map"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup && node scripts/copy-usage-docs.mjs",
+    "test": "vitest run --maxWorkers=1 --minWorkers=1",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "verify:source": "pnpm test && pnpm typecheck && pnpm build",
+    "verify": "pnpm verify:source && pnpm verify:package",
+    "verify:package": "node scripts/verify-package.mjs",
+    "pack:dry-run": "pnpm build && npm pack --dry-run",
+    "release:prepare": "node ../../scripts/release/cli.mjs prepare",
+    "release:check": "node ../../scripts/release/cli.mjs check",
+    "prepublishOnly": "node ../../scripts/release/reject-direct-publish.mjs",
+    "release:publish": "node ../../scripts/release/cli.mjs publish"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.8.0",
+    "@napi-rs/keyring": "^2.0.0",
+    "@resvg/resvg-wasm": "2.6.2",
+    "archiver": "^7.0.1",
+    "commander": "^14.0.0",
+    "execa": "9.6.1",
+    "open": "^11.0.4",
+    "semver": "^7.7.2",
+    "tar": "7.5.22",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@freelog-cli/auth-cli": "workspace:^",
+    "@freelog-cli/tools-lib2": "workspace:^",
+    "@types/archiver": "^6.0.3",
+    "@types/node": "^22.15.30",
+    "@types/semver": "^7.7.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

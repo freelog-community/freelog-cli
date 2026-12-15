@@ -1,0 +1,5948 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "kind": "pre-refactor-characterization-not-product-approval",
+    "sourceCommit": "b4027dcb7807d06070938a513ffd4c2f88b3b515",
+    "sourcePath": "packages/cli/src/bin/program.ts",
+    "sourceProgramSha256": "2069025bdcf38f7d680a7b7255f1dd636d90f40d9e16b273153620c61603903b",
+    "sourceTagsSha256": "cb28a1dfa2debd511ba69626c18c8e7cdbd932b57334c50d66fbed8a8c6f4d4c",
+    "registrationSource": "actual createProgram() read-only command tree at frozen source",
+    "actionExecution": false,
+    "realPreActionExecution": false,
+    "platformRequests": false,
+    "credentialAccess": false,
+    "sourceModel": "AST-extracted old hook evaluated with effect-recording stubs; actual hook/action never invoked",
+    "rawEvidenceSha256": "40ecb363d217ddb89ace118ef51f45272fee195a67d83e865ee11878a3b13269"
+  },
+  "interpretation": {
+    "baselineYes": true,
+    "baselineArguments": "one synthetic value per registered argument, including optional arguments",
+    "modes": "json false/true crossed with tty false/true",
+    "events": "Ordered old-hook call-stage trace, not remote actions; choose-author events denote delegation, not actual identity reading or a menu. The real helper can no-op for an explicit selector or zero/one identities; free-command immediate returns are omitted.",
+    "explicitResource": "Nonempty synthetic selector probes root routing only; it is not asserted to be a valid platform resource ID.",
+    "emptyResource": "empty-string selector probes pre-recovery rejection",
+    "noYes": "yes=false probes early JSON attribute gate",
+    "noArguments": "empty command.args probes source-required gate",
+    "conflictingTags": "tag plus clearTags probes early collection-only validation",
+    "editTags": "editTags=true probes JSON/non-TTY guard",
+    "pureQuery": "old helper classification even for early-return families, not a claim those families use author gates",
+    "pendingReadAllowed": "old helper classification even for early-return families",
+    "resourceFree": "old ancestor-name based helper, not a new product classification",
+    "effectReferences": "Each probe contains an immutable profile id from effectProfiles; expansion is byte-for-byte JSON-value equivalent to the frozen raw observation. Non-early-return commands have earlyExitFamily:null."
+  },
+  "counts": {
+    "executableCommands": 128,
+    "modeCombinations": 512,
+    "probeEvaluations": 3584,
+    "effectProfiles": 31
+  },
+  "effectProfiles": [
+    {
+      "id": "effect-001",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-002",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "project-lock:pending-operation-gate",
+        "assert-no-pending-operation"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-003",
+      "pureQuery": true,
+      "pendingReadAllowed": true,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-004",
+      "pureQuery": true,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-005",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-explicit-selector",
+        "project-lock:pending-operation-gate",
+        "assert-no-pending-operation"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-006",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-explicit-selector"],
+      "errorCode": "IDENTITY_RESOURCE_NOT_FOUND"
+    },
+    {
+      "id": "effect-007",
+      "pureQuery": true,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "choose-author-resource:normal"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-008",
+      "pureQuery": true,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-explicit-selector",
+        "choose-author-resource:normal"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-009",
+      "pureQuery": true,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-explicit-selector"],
+      "errorCode": "IDENTITY_RESOURCE_NOT_FOUND"
+    },
+    {
+      "id": "effect-010",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "COLLECTION_RESOURCE_NOT_SUPPORTED"
+    },
+    {
+      "id": "effect-011",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "COLLECTION_ITEM_SOURCE_REQUIRED"
+    },
+    {
+      "id": "effect-012",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-collection-tag-mode",
+        "project-lock:pending-operation-gate",
+        "assert-no-pending-operation"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-013",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-collection-tag-mode"],
+      "errorCode": "COLLECTION_TAGS_CONFLICT"
+    },
+    {
+      "id": "effect-014",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-collection-tag-mode"],
+      "errorCode": "COLLECTION_TAGS_TTY_REQUIRED"
+    },
+    {
+      "id": "effect-015",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-016",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+    },
+    {
+      "id": "effect-017",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+    },
+    {
+      "id": "effect-018",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "STORAGE_RESOURCE_UNSUPPORTED"
+    },
+    {
+      "id": "effect-019",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "STORAGE_RESOURCE_UNSUPPORTED"
+    },
+    {
+      "id": "effect-020",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "PAYMENT_RESOURCE_UNSUPPORTED"
+    },
+    {
+      "id": "effect-021",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": true,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "PAYMENT_RESOURCE_UNSUPPORTED"
+    },
+    {
+      "id": "effect-022",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "project-lock:preselect-resource",
+        "project-lock:pending-operation-gate",
+        "assert-no-pending-operation",
+        "choose-author-resource:normal"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-023",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-explicit-selector",
+        "project-lock:preselect-resource",
+        "project-lock:pending-operation-gate",
+        "assert-no-pending-operation",
+        "choose-author-resource:normal"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-024",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-explicit-selector"],
+      "errorCode": "IDENTITY_RESOURCE_NOT_FOUND"
+    },
+    {
+      "id": "effect-025",
+      "pureQuery": false,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd"],
+      "errorCode": "FORM_NEED_YES"
+    },
+    {
+      "id": "effect-026",
+      "pureQuery": true,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "choose-author-resource:normal"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-027",
+      "pureQuery": true,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-explicit-selector",
+        "choose-author-resource:normal"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-028",
+      "pureQuery": true,
+      "pendingReadAllowed": false,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-explicit-selector"],
+      "errorCode": "IDENTITY_RESOURCE_NOT_FOUND"
+    },
+    {
+      "id": "effect-029",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "choose-author-resource:recovery"],
+      "errorCode": null
+    },
+    {
+      "id": "effect-030",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": [
+        "resolve-environment",
+        "set-auth-search-cwd",
+        "validate-explicit-selector",
+        "choose-author-resource:recovery"
+      ],
+      "errorCode": null
+    },
+    {
+      "id": "effect-031",
+      "pureQuery": false,
+      "pendingReadAllowed": true,
+      "resourceFree": false,
+      "events": ["resolve-environment", "set-auth-search-cwd", "validate-explicit-selector"],
+      "errorCode": "IDENTITY_RESOURCE_NOT_FOUND"
+    }
+  ],
+  "commands": [
+    {
+      "path": "login",
+      "topLevel": "login",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "logout",
+      "topLevel": "logout",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "init",
+      "topLevel": "init",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "init theme",
+      "topLevel": "init",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "init widget",
+      "topLevel": "init",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "template list",
+      "topLevel": "template",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        }
+      ]
+    },
+    {
+      "path": "type list",
+      "topLevel": "type",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        }
+      ]
+    },
+    {
+      "path": "type search",
+      "topLevel": "type",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        }
+      ]
+    },
+    {
+      "path": "type pick",
+      "topLevel": "type",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        }
+      ]
+    },
+    {
+      "path": "type info",
+      "topLevel": "type",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        }
+      ]
+    },
+    {
+      "path": "resource list",
+      "topLevel": "resource",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "resource sync",
+      "topLevel": "resource",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "resource recover",
+      "topLevel": "resource",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "bind",
+      "topLevel": "bind",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "status",
+      "topLevel": "status",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "create",
+      "topLevel": "create",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-005",
+          "emptyResource": "effect-006",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection create",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection bind",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-010",
+          "emptyResource": "effect-010",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item list",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection item add",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-011",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-011",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-011",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item rename",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item remove",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item move",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item sort",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection item auth status",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection item auth resolve",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection update",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-012",
+          "explicitResource": "effect-012",
+          "emptyResource": "effect-012",
+          "noYes": "effect-012",
+          "noArguments": "effect-012",
+          "conflictingTags": "effect-013",
+          "editTags": "effect-014"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-012",
+          "explicitResource": "effect-012",
+          "emptyResource": "effect-012",
+          "noYes": "effect-012",
+          "noArguments": "effect-012",
+          "conflictingTags": "effect-013",
+          "editTags": "effect-012"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-012",
+          "explicitResource": "effect-012",
+          "emptyResource": "effect-012",
+          "noYes": "effect-012",
+          "noArguments": "effect-012",
+          "conflictingTags": "effect-013",
+          "editTags": "effect-014"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-012",
+          "explicitResource": "effect-012",
+          "emptyResource": "effect-012",
+          "noYes": "effect-012",
+          "noArguments": "effect-012",
+          "conflictingTags": "effect-013",
+          "editTags": "effect-014"
+        }
+      ]
+    },
+    {
+      "path": "collection collect-rules get",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection collect-rules set",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection form schema",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        }
+      ]
+    },
+    {
+      "path": "collection form pull",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection form edit",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection form show",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection publish",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection publish resume",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection display set",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection policy template list",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        }
+      ]
+    },
+    {
+      "path": "collection policy template info",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        }
+      ]
+    },
+    {
+      "path": "collection policy template apply",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection policy list",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection policy set",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection online",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection offline",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "collection log list",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection contract list",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "collection contract show",
+      "topLevel": "collection",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-001",
+          "emptyResource": "effect-001",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "market search",
+      "topLevel": "market",
+      "earlyExitFamily": {
+        "family": "market",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "market show",
+      "topLevel": "market",
+      "earlyExitFamily": {
+        "family": "market",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "node create",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node recover",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "node show",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "node update",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node access set",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node delete",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node theme list",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "node theme current",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node theme use",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "node list",
+      "topLevel": "node",
+      "earlyExitFamily": {
+        "family": "node",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit version set",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit version auto",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit add",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit list",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit show",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit online",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit offline",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit recover",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit policy list",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit policy set",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "exhibit policy template list",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-017",
+          "emptyResource": "effect-017",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "exhibit policy template apply",
+      "topLevel": "exhibit",
+      "earlyExitFamily": {
+        "family": "exhibit",
+        "rejectCode": "NODE_RESOURCE_SELECTOR_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-016",
+          "emptyResource": "effect-016",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage usage",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage bucket list",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "storage bucket show",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "storage bucket create",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage bucket remove",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage list",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "storage show",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "storage upload",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage remove",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-015",
+          "explicitResource": "effect-018",
+          "emptyResource": "effect-018",
+          "noYes": "effect-015",
+          "noArguments": "effect-015",
+          "conflictingTags": "effect-015",
+          "editTags": "effect-015"
+        }
+      ]
+    },
+    {
+      "path": "storage recover",
+      "topLevel": "storage",
+      "earlyExitFamily": {
+        "family": "storage",
+        "rejectCode": "STORAGE_RESOURCE_UNSUPPORTED"
+      },
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-001",
+          "explicitResource": "effect-019",
+          "emptyResource": "effect-019",
+          "noYes": "effect-001",
+          "noArguments": "effect-001",
+          "conflictingTags": "effect-001",
+          "editTags": "effect-001"
+        }
+      ]
+    },
+    {
+      "path": "version show",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "version set",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version draft pull",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version draft discard",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version draft import-storage",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version draft description",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version description",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version attr add",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version attr set",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version attr rm",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version attr list",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "version attr review",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-026",
+          "explicitResource": "effect-027",
+          "emptyResource": "effect-028",
+          "noYes": "effect-026",
+          "noArguments": "effect-026",
+          "conflictingTags": "effect-026",
+          "editTags": "effect-026"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-026",
+          "explicitResource": "effect-027",
+          "emptyResource": "effect-028",
+          "noYes": "effect-026",
+          "noArguments": "effect-026",
+          "conflictingTags": "effect-026",
+          "editTags": "effect-026"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-026",
+          "explicitResource": "effect-027",
+          "emptyResource": "effect-028",
+          "noYes": "effect-026",
+          "noArguments": "effect-026",
+          "conflictingTags": "effect-026",
+          "editTags": "effect-026"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-026",
+          "explicitResource": "effect-027",
+          "emptyResource": "effect-028",
+          "noYes": "effect-026",
+          "noArguments": "effect-026",
+          "conflictingTags": "effect-026",
+          "editTags": "effect-026"
+        }
+      ]
+    },
+    {
+      "path": "version attr review discard",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-025",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version option add",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version option set",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version option rm",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "version option list",
+      "topLevel": "version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "create-version",
+      "topLevel": "create-version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "update-version",
+      "topLevel": "update-version",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "update",
+      "topLevel": "update",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "policy list",
+      "topLevel": "policy",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "policy template list",
+      "topLevel": "policy",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-003",
+          "explicitResource": "effect-003",
+          "emptyResource": "effect-003",
+          "noYes": "effect-003",
+          "noArguments": "effect-003",
+          "conflictingTags": "effect-003",
+          "editTags": "effect-003"
+        }
+      ]
+    },
+    {
+      "path": "policy template info",
+      "topLevel": "policy",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-004",
+          "explicitResource": "effect-004",
+          "emptyResource": "effect-004",
+          "noYes": "effect-004",
+          "noArguments": "effect-004",
+          "conflictingTags": "effect-004",
+          "editTags": "effect-004"
+        }
+      ]
+    },
+    {
+      "path": "policy template apply",
+      "topLevel": "policy",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-002",
+          "explicitResource": "effect-002",
+          "emptyResource": "effect-002",
+          "noYes": "effect-002",
+          "noArguments": "effect-002",
+          "conflictingTags": "effect-002",
+          "editTags": "effect-002"
+        }
+      ]
+    },
+    {
+      "path": "policy set",
+      "topLevel": "policy",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "validate",
+      "topLevel": "validate",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-007",
+          "explicitResource": "effect-008",
+          "emptyResource": "effect-009",
+          "noYes": "effect-007",
+          "noArguments": "effect-007",
+          "conflictingTags": "effect-007",
+          "editTags": "effect-007"
+        }
+      ]
+    },
+    {
+      "path": "online",
+      "topLevel": "online",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    },
+    {
+      "path": "offline",
+      "topLevel": "offline",
+      "earlyExitFamily": null,
+      "modes": [
+        {
+          "json": false,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": false,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": false,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        },
+        {
+          "json": true,
+          "tty": true,
+          "baseline": "effect-022",
+          "explicitResource": "effect-023",
+          "emptyResource": "effect-024",
+          "noYes": "effect-022",
+          "noArguments": "effect-022",
+          "conflictingTags": "effect-022",
+          "editTags": "effect-022"
+        }
+      ]
+    }
+  ]
+}

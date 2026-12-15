@@ -1,0 +1,6387 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`批准命令表面契约 > 新增/删除/改名命令、位置参数或旗标必须显式更新设计和批准快照 1`] = `
+[
+  {
+    "aliases": [],
+    "args": [],
+    "command": "<root>",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "-V, --cli-version",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "login",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--global",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--login-name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--password-stdin",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--open-captcha",
+        "mandatory": false,
+      },
+      {
+        "choices": [
+          "password",
+          "code",
+        ],
+        "flags": "--method <method>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "logout",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--global",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "dir",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "init",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--type <leaf-code>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource-type <leaf-code>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "dir",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "init theme",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--template <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "dir",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "init widget",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--template <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "template",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "template list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "type",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "type list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "keyword",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "type search",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "type pick",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--type <code>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "type",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "type info",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "resource",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "resourceIdOrName",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "resource show",
+    "options": [],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "resource list",
+    "options": [],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "resource sync",
+    "options": [],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "resource recover",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--shelf [resourceId]",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--apply",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--clear",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "target",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "bind",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--force",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "status",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "create",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <title>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--type <type>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection create",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--type <type>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <title>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "target",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection bind",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection item",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection item list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--search <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "source",
+        "required": false,
+        "variadic": true,
+      },
+    ],
+    "command": "collection item add",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--sign-policy <mapping>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "item-id",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection item rename",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <text>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "item-id",
+        "required": true,
+        "variadic": true,
+      },
+    ],
+    "command": "collection item remove",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "item-id",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection item move",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--before <item-id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--after <item-id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection item sort",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--by <field>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--asc",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--desc",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection item auth",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "item-id",
+        "required": true,
+        "variadic": true,
+      },
+    ],
+    "command": "collection item auth status",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "item-id",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection item auth resolve",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--sign-policy <mapping>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection update",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--intro <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cover <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--tag <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--clear-tags",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--edit-tags",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection collect-rules",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection collect-rules get",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection collect-rules set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--serialize <state>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--auto <mode>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--rules <path>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection form",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection form schema",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection form pull",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--out <path>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection form edit",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--from <path>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection form show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection publish",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--include-items <mode>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "operation-id",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "collection publish resume",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--apply",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection display",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection display set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--sort <mode>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <mode>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--number <true|false>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--image <true|false>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--description <true|false>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--view <mode>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection policy",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection policy template",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection policy template list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "templateId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection policy template info",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "templateId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection policy template apply",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--template-fingerprint <fingerprint>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--param <slot=value>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection policy list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection policy set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--id <policyId>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--on",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--off",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection online",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": [
+          "public",
+          "unlisted",
+        ],
+        "flags": "--visibility <scope>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection offline",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection log",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection log list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--limit <n>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--order <order>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--all",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection contract",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "collection contract list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--status <status>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--search <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--limit <n>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--order <order>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--all",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "contract-id",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "collection contract show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "market",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "keywords",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "market search",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--subject <subject>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "source",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "market show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node create",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <title>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--domain <prefix>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--confirm-create <name>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "operationId",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "node recover",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--apply",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "nodeId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "node show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "nodeId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "node update",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--intro <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--logo <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cover <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--filter-tag <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--clear-filter-tags",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node access",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "nodeId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "node access set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": [
+          "public",
+          "private",
+          "paused",
+        ],
+        "flags": "--mode <mode>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--message <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "nodeId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "node delete",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--dry-run",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--confirm-delete <nodeName>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node theme",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node theme list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node theme current",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "node theme use",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "node list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection type",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection type list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection create",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--type <code>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cover <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--intro <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--tag <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection item",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection item list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--keywords <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection item add",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--exhibit <id>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection item remove",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--item <id>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection sort",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection sort move",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--item <id>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--position <n>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection sort quick",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": [
+          "added",
+          "title",
+          "released",
+        ],
+        "flags": "--by <field>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--descending",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection sort direction",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--ascending",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--descending",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit collection auto",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection auto show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection auto set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--file <path>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection auto on",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "collectionId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit collection auto off",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit update",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--intro <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--tag <text>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--clear-tags",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cover <path>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit properties",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit properties show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit properties set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--file <path>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit version",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit version set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <version>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit version auto",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--on",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--off",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--status <status>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit online",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit offline",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "operationId",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit recover",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--apply",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit policy",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit policy list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit policy set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--policy-id <id>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--on",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--off",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "exhibit policy template",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit policy template list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "exhibitId",
+        "required": true,
+        "variadic": false,
+      },
+      {
+        "name": "templateId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit policy template apply",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--fingerprint <fingerprint>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--param <slot=value>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "source",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "exhibit add",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--node <id>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <title>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <version>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--sign-policy <resourceId=policyId>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "storage",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "storage usage",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "storage bucket",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "storage bucket list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "name",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage bucket show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "name",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage bucket create",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "name",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage bucket remove",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "storage list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--bucket <name>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--page <n>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--search <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "objectId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "path",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage upload",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--bucket <name>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--replace",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "objectId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "storage remove",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "operationId",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "storage recover",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--apply",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version show",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <ver>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--local",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version draft",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version draft pull",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <ver>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version draft discard",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "objectId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "version draft import-storage",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--groups <groups>",
+        "mandatory": true,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version draft description",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--description <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version description",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <ver>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--description <text>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version attr",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "line",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "version attr add",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "line",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "version attr set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "key",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "version attr rm",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version attr list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version attr review",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "key",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "version attr review discard",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version option",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "line",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "version option add",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "line",
+        "required": false,
+        "variadic": false,
+      },
+    ],
+    "command": "version option set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "key",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "version option rm",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "version option list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "create-version",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--prepare",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--reset",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "update-version",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--reuse-version <ver>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--version <ver>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--bump <level>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--reset",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--artifact <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--storage-object <id>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "update",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--title <title>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--intro <intro>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cover <path>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--tags <tags>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "policy",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "policy list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "policy template",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "policy template list",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "templateId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "policy template info",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [
+      {
+        "name": "templateId",
+        "required": true,
+        "variadic": false,
+      },
+    ],
+    "command": "policy template apply",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--name <name>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--template-fingerprint <fingerprint>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--param <slot=value>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "policy set",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--id <policyId>",
+        "mandatory": true,
+      },
+      {
+        "choices": undefined,
+        "flags": "--on",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--off",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "validate",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--for <target>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "online",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+      {
+        "choices": [
+          "public",
+          "unlisted",
+        ],
+        "flags": "--visibility <scope>",
+        "mandatory": false,
+      },
+    ],
+  },
+  {
+    "aliases": [],
+    "args": [],
+    "command": "offline",
+    "options": [
+      {
+        "choices": undefined,
+        "flags": "--env <env>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--yes",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--cwd <dir>",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--json",
+        "mandatory": false,
+      },
+      {
+        "choices": undefined,
+        "flags": "--resource <selector>",
+        "mandatory": false,
+      },
+    ],
+  },
+]
+`;

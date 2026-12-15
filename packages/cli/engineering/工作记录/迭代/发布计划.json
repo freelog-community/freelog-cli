@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "FLCLI-1.0.0-20261215",
+  "acceptanceScope": "iteration",
+  "packageName": "@freelog/cli",
+  "baseVersion": "0.12.0",
+  "targetVersion": "1.0.0",
+  "bump": "major",
+  "confirmation": {
+    "by": "用户",
+    "at": "2026-12-15T06:57:51.448Z",
+    "reference": "会话中要求开始正式发布。从 dev 固定 1.0.0，关联同源 RC 的业务与 Console 验收，再验证正式包并发到 npm latest。"
+  },
+  "changes": [
+    {
+      "id": "PRODUCTION-BOUNDARY",
+      "kind": "breaking",
+      "summary": "正式包只连接生产环境，读取凭据前校验环境。",
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/07-环境.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md"
+      ],
+      "affected": ["默认路由、凭据与工作稿隔离、发布版本通道、命令输出和恢复"],
+      "unaffected": ["既有线上资源的数据模型", "已发布包"]
+    },
+    {
+      "id": "NODE-STORAGE",
+      "kind": "feature",
+      "summary": "CLI 支持在生产环境创建节点和管理存储空间。首次将资源签入生产节点由 Console 办理。",
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点创建.md",
+        "packages/cli/engineering/产品设计/节点与展品/README.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "affected": ["节点与存储范围、资源文件发行、展品签入提示与存储恢复"],
+      "unaffected": ["支付以及生产环境的首次签入流程"]
+    },
+    {
+      "id": "HANDBOOK-TERMS",
+      "kind": "fix",
+      "summary": "统一资源和展品术语、入口导航及生产手册。",
+      "designRefs": [
+        "docs/README.md",
+        "docs/术语说明.md",
+        "docs/命令参考/README.md",
+        "packages/auth-cli/docs/产品设计/授权服务.md"
+      ],
+      "affected": ["FLCLI-92 至 97 涉及的说明、终端帮助与确认提示"],
+      "unaffected": ["命令参数、JSON 字段、合同及支付规则"]
+    },
+    {
+      "id": "RC-DELIVERY",
+      "kind": "internal",
+      "summary": "校验随包许可，打通 npm 测试版发布通道。",
+      "designRefs": [
+        "packages/cli/engineering/工作记录/迭代/2026-12-14-生产首发发布预检.md",
+        "packages/cli/engineering/工作记录/迭代/2026-12-14-npm双通道发布规范.md"
+      ],
+      "affected": ["固定版本、仓库质量门禁与 RC 证据识别"],
+      "unaffected": ["正式包发布标签、用户任务的业务写入协议"]
+    }
+  ],
+  "browser": {
+    "scope": "affected",
+    "reason": "通过 Console 核对固定包实际发行的图片与存储对象、签入展品和作者合集单品。",
+    "caseIds": ["INTEROP.CLI_TO_CONSOLE.RELEASE_SCOPE"]
+  },
+  "dependencies": [
+    {
+      "id": "DEV-CONSOLE",
+      "component": "console",
+      "environment": "dev",
+      "url": "https://console.devfreelog.com/",
+      "requirement": "现有共享 dev Console 中对应详情可访问，验收前后使用同一入口脚本。",
+      "evidenceMode": "observed-console"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "IMPLEMENT",
+      "title": "主 CLI 与文档变更、范围验收工具",
+      "required": true,
+      "kind": "implementation",
+      "caseIds": []
+    },
+    {
+      "id": "INSTALLED-CHECKS",
+      "title": "安装包的资源、合集和类型局部回归",
+      "required": true,
+      "kind": "verification",
+      "caseIds": [
+        "PROJECT.TYPE_INIT.INSTALLED_LOCAL",
+        "RESOURCE.RECOVERY.INSTALLED_MATRIX",
+        "COLLECTION.IDENTITY.INSTALLED_MATRIX",
+        "COLLECTION.RECOVERY.INSTALLED_MATRIX"
+      ]
+    },
+    {
+      "id": "CONSOLE-READY",
+      "title": "记录实际加载的 Console 构建",
+      "required": true,
+      "kind": "deployment",
+      "caseIds": []
+    },
+    {
+      "id": "SCOPED-JOURNEY",
+      "title": "固定包 dev 发行、授权签入及 Console 核对",
+      "required": true,
+      "kind": "browser",
+      "caseIds": ["INTEROP.CLI_TO_CONSOLE.RELEASE_SCOPE"]
+    },
+    {
+      "id": "INDEPENDENT-REVIEW",
+      "title": "候选包代码与架构复核",
+      "required": true,
+      "kind": "review",
+      "caseIds": []
+    },
+    {
+      "id": "RELEASE-NOTES",
+      "title": "目标版本的更新说明",
+      "required": true,
+      "kind": "release-notes",
+      "caseIds": []
+    }
+  ],
+  "notesFile": "packages/cli/CHANGELOG.md",
+  "promotion": {
+    "rcVersion": "1.0.0-rc.1",
+    "rcCommit": "f2d8cda1727217479894011123b8aa34312b8980"
+  }
+}

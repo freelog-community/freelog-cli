@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "EXAMPLE-NOT-APPROVED",
+  "acceptanceScope": "iteration",
+  "packageName": "@freelog/cli",
+  "baseVersion": "0.5.9",
+  "targetVersion": "待用户指定",
+  "bump": "patch",
+  "confirmation": { "by": "待确认", "at": "待确认", "reference": "待记录实际讨论依据" },
+  "changes": [{ "id": "EXAMPLE", "kind": "internal", "summary": "替换为真实变更的用户摘要", "designRefs": ["packages/cli/engineering/研发规范/05-迭代计划与跨端验收.md"], "affected": ["待分析"], "unaffected": ["待证明"] }],
+  "browser": { "scope": "none", "reason": "示例占位；真实范围须按影响确定，不能直接沿用免验", "caseIds": [] },
+  "dependencies": [],
+  "tasks": [
+    { "id": "IMPLEMENT", "title": "实现确认范围", "required": true, "kind": "implementation", "caseIds": [] },
+    { "id": "VERIFY", "title": "仅内部改动以固定包安装为基线，业务变更填写已注册的用例 ID", "required": true, "kind": "verification", "caseIds": [] },
+    { "id": "REVIEW", "title": "候选绑定的双路独立复核", "required": true, "kind": "review", "caseIds": [] },
+    { "id": "NOTES", "title": "核对本版本更新说明", "required": true, "kind": "release-notes", "caseIds": [] }
+  ],
+  "notesFile": "packages/cli/CHANGELOG.md"
+}

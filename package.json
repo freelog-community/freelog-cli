@@ -1,0 +1,49 @@
+{
+  "name": "freelog-runtime-cli",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "node-pty"
+    ]
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "i18n:sync": "node scripts/i18n/update-console-catalog.mjs",
+    "build": "pnpm --fail-if-no-match --filter @freelog-cli/tools-lib2 build && pnpm --fail-if-no-match --filter @freelog-cli/auth-cli build && pnpm --fail-if-no-match --filter @freelog/cli build",
+    "dev": "pnpm --fail-if-no-match --filter @freelog/cli dev",
+    "test": "pnpm --fail-if-no-match --filter @freelog-cli/tools-lib2 build && pnpm --fail-if-no-match --filter @freelog-cli/auth-cli build && pnpm --fail-if-no-match --filter @freelog/cli test",
+    "test:focus": "node scripts/quality/test-focus.mjs",
+    "typecheck": "pnpm --fail-if-no-match --filter @freelog-cli/tools-lib2 build && pnpm --fail-if-no-match --filter @freelog-cli/auth-cli build && pnpm --fail-if-no-match --filter @freelog/cli typecheck",
+    "quality:check": "node scripts/quality/check.mjs",
+    "test:quality": "node scripts/quality/test.mjs",
+    "test:dev": "node test/run-final-acceptance.mjs --env dev",
+    "lint": "node scripts/quality/lint.mjs",
+    "format:check": "node scripts/quality/format.mjs --check",
+    "format": "node scripts/quality/format.mjs --write",
+    "verify:quick": "pnpm lint && pnpm format:check && pnpm quality:check && pnpm --fail-if-no-match --filter @freelog-cli/tools-lib2 verify && pnpm --fail-if-no-match --filter @freelog-cli/auth-cli verify && pnpm --fail-if-no-match --filter @freelog/cli verify:source",
+    "verify:source": "pnpm lint && pnpm format:check && pnpm quality:check && pnpm --fail-if-no-match --filter @freelog-cli/tools-lib2 verify && pnpm --fail-if-no-match --filter @freelog-cli/auth-cli verify && pnpm test:quality && pnpm --fail-if-no-match --filter @freelog/cli verify:source",
+    "verify": "pnpm verify:source && pnpm --fail-if-no-match --filter @freelog/cli verify:package",
+    "changeset": "changeset",
+    "changeset:status": "changeset status",
+    "version-packages": "changeset version && pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile",
+    "release:prepare": "node scripts/release/cli.mjs prepare",
+    "release:check": "node scripts/release/cli.mjs check",
+    "release": "node scripts/release/cli.mjs publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.13.0",
+    "eslint-config-prettier": "10.1.8",
+    "execa": "9.6.1",
+    "globals": "17.13.0",
+    "node-pty": "1.1.0",
+    "prettier": "3.9.10",
+    "typescript-eslint": "8.72.1"
+  }
+}

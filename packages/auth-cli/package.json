@@ -1,0 +1,64 @@
+{
+  "name": "@freelog-cli/auth-cli",
+  "version": "0.10.2",
+  "private": true,
+  "description": "Freelog authorization CLI — sign resource/collection policies to a node (create presentable)",
+  "keywords": [
+    "freelog",
+    "auth",
+    "cli",
+    "presentable",
+    "node"
+  ],
+  "homepage": "https://github.com/freelog-community/freelog-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freelog-community/freelog-cli.git",
+    "directory": "packages/auth-cli"
+  },
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "freelog-auth-cli": "./dist/bin/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "test": "vitest run --maxWorkers=1 --minWorkers=1",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "verify:source": "pnpm test && pnpm typecheck && pnpm build",
+    "verify": "pnpm verify:source"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.8.0",
+    "commander": "^14.0.0",
+    "semver": "^7.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.3",
+    "@types/semver": "^7.7.0",
+    "@freelog-cli/tools-lib2": "workspace:^"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

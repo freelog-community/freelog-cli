@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+.artifacts/
+.omx/
+docs/
+packages/templates/
+test/fixtures/
+**/__snapshots__/
+**/pnpm-lock.yaml

@@ -1,0 +1,27 @@
+name: 团队功能评审
+description: 供 Freelog 团队记录使用场景和期望行为。
+title: '[Feature] '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 希望解决什么问题
+      description: 说明当前流程、遇到的限制和使用场景，不包含敏感数据。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望行为
+      description: 用一个具体例子说明输入和期望结果；涉及哪些命令或对象。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已尝试的替代方式
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响与兼容性
+      description: 是否影响现有参数、输出、本地数据或远端操作；未知可注明未知。

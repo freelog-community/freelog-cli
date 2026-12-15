@@ -1,0 +1,15 @@
+# Match the LF formatter on checkout, including Git core.autocrlf=true hosts.
+# Leave other documentation, binary fixtures and other files under their existing rules.
+*.ts text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.jsx text eol=lf
+*.snap text eol=lf
+
+# Keep the active handoff's byte budget stable across checkout platforms.
+packages/cli/engineering/工作记录/交接文档.md text eol=lf
+

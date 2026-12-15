@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全问题私密报告
+    url: https://github.com/freelog-community/freelog-cli/security/policy
+    about: 先按安全策略选择私密渠道，不在公开 Issue 披露漏洞细节。
+  - name: CLI 使用手册
+    url: https://widget-docs.freelog.cn/cli/
+    about: 查阅安装、命令参数和故障处理，并核对手册与安装版本是否匹配。

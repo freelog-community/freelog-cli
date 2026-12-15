@@ -1,0 +1,2473 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-25",
+  "baseline": "78f3e36",
+  "author": "/root（本轮局部事实回填，独立复核另见迭代；非批准文件）",
+  "kind": "static-source-and-design-facts-not-execution-approval",
+  "common": {
+    "--env": "解析环境；未设置参数和环境变量时默认 prod。本地读取不因此新增平台请求，开发验收显式使用 dev。",
+    "--cwd": "解析工作目录及认证查找上下文；文件副作用由各命令规格定义。"
+  },
+  "commandCount": 126,
+  "recordCount": 630,
+  "commands": [
+    {
+      "command": "login",
+      "successOutput": "登录成功：登录名；不输出秘密。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/account/login.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "消费：yes必须同时给login-name/password-stdin；stdin密码路径也必须yes；不绕过现有账号选择器保护。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "logout",
+      "successOutput": "已退出登录：删除结果；global决定作用域。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/account/logout.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "init",
+      "successOutput": "已创建本地身份N.json",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/init.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/03-init.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "显式dir、type及artifact齐全才执行；缺任一项在任何prompt、类型请求和写盘前拒绝，yes不补默认输入。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "init theme",
+      "successOutput": "已创建theme工程与本地身份N.json",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/init.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/03-init.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "显式dir和template齐全才执行；缺dir优先INIT_DIR_REQUIRED，缺模板INIT_TEMPLATE_REQUIRED；不提问、不下载、不写盘。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "init widget",
+      "successOutput": "已创建widget工程与本地身份N.json",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/init.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/03-init.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "显式dir和template齐全才执行；缺dir优先INIT_DIR_REQUIRED，缺模板INIT_TEMPLATE_REQUIRED；不提问、不下载、不写盘。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "template list",
+      "successOutput": "JSON为id/npmName/version/name/targets模板数组，空数组[]。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/03-init.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "type list",
+      "successOutput": "JSON为全部匹配叶子数组code/name/nameChain，无分页菜单；文本保持50条分页。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/type.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "type search",
+      "successOutput": "JSON为全部匹配叶子数组code/name/nameChain，空数组[]；文本保持分页。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/type.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "type pick",
+      "successOutput": "JSON需明确type，输出与info同形；缺type拒绝，不打开菜单。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/type.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "type info",
+      "successOutput": "JSON为code/name/nameChain/isTerminate/status/supportsOptionalConfig；文本能力行保留。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/type.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "resource list",
+      "successOutput": "全工程本地状态诊断文本；不是按resource筛选。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/resource.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：本命令不选择已有资源；接受注册值不产生选择/覆盖行为，空值也不因此新增选择语义。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "resource show",
+      "successOutput": "本人线上单资源资料白名单JSON；intro、标签、封面、状态和latestVersion来自本次只读GET，壳/下架/冻结可查。",
+      "sourceRefs": ["packages/cli/src/commands/project/resource.ts", "packages/cli/src/domain/resource/details.ts"],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/02-资源信息.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "无位置目标时使用既有本地选择器；与位置资源ID或完整授权名互斥。显式位置目标不bind、不读取稿。",
+        "--yes": "不增加查询权限，不写身份/稿/未决记录。",
+        "--json": "stdout唯一资料对象；多身份无位置参数须显式选择，不打开菜单。"
+      },
+      "reviewedAt": "2026-11-12",
+      "reviewBasis": "用户确认C1及正式查询契约；静态事实不等于执行或发布批准。"
+    },
+    {
+      "command": "resource sync",
+      "successOutput": "批次摘要/逐项JSON；前置及事务错误仍统一错误出口。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/resource.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：有resource仅同步精确目标；省略批量同步当前环境已绑定单资源。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "分支JSON：schemaVersion/env/summary/results；部分或全部请求失败也完整输出批次并退出1。"
+      }
+    },
+    {
+      "command": "resource recover",
+      "successOutput": "安全恢复诊断/收尾文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/resource.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/02-本地状态.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "不消费：以工程唯一pending记录里的精确resourceId/n定位，不由--resource改写恢复目标。",
+        "--yes": "仅apply时必须yes；yes单独不申请清理。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "bind",
+      "successOutput": "bind成功提示。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/bind.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/04-bind.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "消费：指定接入/换绑的本地目标；位置参数是线上源，--force --yes才允许替换已有绑定。",
+        "--yes": "替换已有绑定须force+yes；普通接入不以yes选择目标，不自动pull。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "status",
+      "successOutput": "本地身份/稿有无/线上ID与latest。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/project/status.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/02-本地状态.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "当前成功是三段文本；成功JSON shape没有正式定义，保留设计待定；错误JSON已定义。"
+      }
+    },
+    {
+      "command": "create",
+      "successOutput": "JSON为resourceId/name/typeCode，仅创建壳；文本保留资源ID。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/create/create.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "消费：专属新建/接续路由，选定未绑定状态；不套普通命令的多资源选择。",
+        "--yes": "消费：yes使缺type/title/name等显式输入失败而不问；跳最终创建确认，不跳类型/标识核验。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "collection create",
+      "successOutput": "resourceId文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/create.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/创建/01-Step1-创建合集.md"
+      ],
+      "semantics": {
+        "--resource": "明确拒绝：包括根继承值和空串；COLLECTION_RESOURCE_NOT_SUPPORTED，事务/请求之前停止。",
+        "--yes": "消费：yes必须type/title/name齐全；跳最终确认，不选资源类型。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection bind",
+      "successOutput": "N.json文本；位置参数接入。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/bind.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/创建/01-Step1-创建合集.md"
+      ],
+      "semantics": {
+        "--resource": "明确拒绝：包括根继承值和空串；COLLECTION_RESOURCE_NOT_SUPPORTED，事务/请求之前停止。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item list",
+      "successOutput": "JSON为目录草稿单品数组，空数组[]，不选择菜单；文本保留控制符转义。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/01-添加单品.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "collection item add",
+      "successOutput": "非JSON保留分组摘要；JSON返回schemaVersion/outcome/added/unchanged/failed及实际retainedContractIds。completed退出0；partial/failed退出1且附code/message，不先打印摘要。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts",
+        "packages/cli/src/domain/collection/itemAuthorization.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/01-添加单品.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "确认明确来源及已选择上游策略后的签约/目录添加；不能代替线上来源或策略选择，不支付；已完成阶段不谎称回滚。",
+        "--json": "只输出一个单行JSON；可信完整分组使用completed/partial/failed及原added/unchanged/failed，失败code为COLLECTION_ITEM_ADD_PARTIAL；未知/坏响应、前置失败或取消仍仅{code,message}，不伪造空分组。"
+      }
+    },
+    {
+      "command": "collection item rename",
+      "successOutput": "成功无正常stdout；错误统一出口。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item remove",
+      "successOutput": "成功无正常stdout；错误统一出口。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item move",
+      "successOutput": "重新读取目录TSV。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item sort",
+      "successOutput": "重新读取目录TSV。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item auth status",
+      "successOutput": "itemId/resourceId/已授权或未授权TSV，不发授权写入。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection item auth resolve",
+      "successOutput": "精确目录单品的合同签约/复用及应用阶段JSON；未知保留，不支付、不发布目录或改其它单品。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/item.ts",
+        "packages/cli/src/domain/collection/itemAuthorization.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "确认已明确选择的合同签约或应用；不能代替所需上抛策略映射，不执行支付或发布。",
+        "--json": "成功本来就是JSON且使用无交互端口；缺明确选择时受控拒绝，不打开菜单。"
+      }
+    },
+    {
+      "command": "collection update",
+      "successOutput": "单一公开回执JSON或已保存/未发布/未上架文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/update.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/信息/01-完善合集信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：仅跳最终资料保存确认；edit-tags仍要求TTY且不能与json同用。",
+        "--json": "分支JSON：{resourceId,changed,updated}；edit-tags+json在读取目标前明确拒绝。"
+      }
+    },
+    {
+      "command": "collection collect-rules get",
+      "successOutput": "完整CollectionRulesState JSON：serializeStatus/status/conditionType/filterConditions。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/collectRules.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/信息/01-完善合集信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection collect-rules set",
+      "successOutput": "完整CollectionRulesState JSON：serializeStatus/status/conditionType/filterConditions。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/collectRules.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/信息/01-完善合集信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection form schema",
+      "successOutput": "只读版本化JSON：当前类型规则及能力，不是完整表单输入。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/form.ts",
+        "packages/cli/src/domain/collection/formSchema.ts",
+        "packages/cli/src/domain/resourceProperties/systemAttributes.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/表单/01-属性-可选配置与展示.md"
+      ],
+      "semantics": {
+        "--resource": "消费：本人合集id:/name:/file:N.json；无需本地绑定或表单稿，省略按唯一local/TTY选择。",
+        "--yes": "只读无写入确认，不能触发pull、bind、恢复或发布。",
+        "--json": "成功始终为规则JSON；显式json强制无交互选择，缺少唯一目标需明确resource；错误为受控JSON。"
+      }
+    },
+    {
+      "command": "collection form pull",
+      "successOutput": "stdout写出路径提示；完整稳定JSON写入--out文件而不是stdout。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/form.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/表单/01-属性-可选配置与展示.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：有旧操作稿时确认覆盖；yes允许该明确覆盖，不免除线上基线/类型检查。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection form edit",
+      "successOutput": "完整导入并校验后的表单结果JSON；不写平台。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/form.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/表单/01-属性-可选配置与展示.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection form show",
+      "successOutput": "完整当前表单操作稿JSON。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/form.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/表单/01-属性-可选配置与展示.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection publish",
+      "successOutput": "合集变更已发布、未上架文本；无明确成功JSON承诺。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/publish.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/发布/01-发布合集变更与恢复.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：最终完整预览确认；TTY即使yes仍将完整预览写stderr；非TTY必须yes。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection publish resume",
+      "successOutput": "无操作ID时并列作者发布及单品阶段未决摘要；给ID时精确核验该单品阶段，未知保留，不补发后续步骤。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/publish.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts",
+        "packages/cli/src/domain/collection/operations.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/发布/01-发布合集变更与恢复.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/单品/03-编辑移除排序与授权状态.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "仅apply必须yes；默认只读，yes本身不申请清理。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection display set",
+      "successOutput": "本地display六字段对象JSON；不发布。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/display.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/表单/01-属性-可选配置与展示.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "成功本来就是JSON，flag不切换格式；统一错误也为JSON。"
+      }
+    },
+    {
+      "command": "collection policy template list",
+      "successOutput": "普通TTY分页选择后可一路创建；json只读完整目录。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/policy.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "TTY仍需选模板、编辑与预览，yes仅跳最终创建确认；非TTY列表不因yes写入。",
+        "--json": "分支JSON：schemaVersion/subject/templates全量快照，完全只读，不分页不进入编辑。"
+      }
+    },
+    {
+      "command": "collection policy template info",
+      "successOutput": "普通文本详情+可复制命令；json单模板信封。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/policy.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "分支JSON：相同目录信封，templates恰一项，完整参数描述符及指纹。"
+      }
+    },
+    {
+      "command": "collection policy template apply",
+      "successOutput": "非JSON保留最终译文/策略名称/启用结果；JSON追加并读回确认后仅一个单行{schemaVersion:1,templateId,policyName,status:\"enabled\"}，不虚构policyId。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/policy.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "非TTY或JSON必须yes+指纹+名称+全部参数；非JSON的TTY仍需编辑/预览，yes只跳最终创建确认。",
+        "--json": "即使TTY也使用显式脚本模式；成功仅schemaVersion/templateId/policyName/status，错误仍{code,message}且退出1，stdout无译文、预览或中文成功行。"
+      }
+    },
+    {
+      "command": "collection policy list",
+      "successOutput": "全部已有策略三列TSV/空态，不分页。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/policy.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/策略与上架/01-策略与上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection policy set",
+      "successOutput": "已启用/停用授权策略文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/policy.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/策略与上架/01-策略与上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过显式启用/停用确认；否则直接Inquirer confirm，默认是；不绕过最后启用策略保护。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection online",
+      "successOutput": "合集已上架/已处上架状态文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/shelf.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/策略与上架/01-策略与上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection offline",
+      "successOutput": "合集已下架/已处下架状态文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/shelf.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/策略与上架/01-策略与上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "collection log list",
+      "successOutput": "普通文本逐字段；json保留未知字段及原始业务值。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/readonly.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/维护/01-只读日志与授权合约.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "仅all导出要求确认或yes；yes不自动翻下一页，普通读取无写确认。",
+        "--json": "分支JSON：完整已验证本页/全部数组；不问翻页，all必须all+yes，失败不输出残缺成功数组。"
+      }
+    },
+    {
+      "command": "collection contract list",
+      "successOutput": "普通文本逐字段；json保留未知字段及原始业务值。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/readonly.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/维护/01-只读日志与授权合约.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "仅all导出要求确认或yes；yes不自动翻下一页，普通读取无写确认。",
+        "--json": "分支JSON：完整已验证本页/全部数组；不问翻页，all必须all+yes，失败不输出残缺成功数组。"
+      }
+    },
+    {
+      "command": "collection contract show",
+      "successOutput": "普通文本逐字段；json保留未知字段及原始业务值。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/collection/readonly.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/合集/维护/01-只读日志与授权合约.md"
+      ],
+      "semantics": {
+        "--resource": "消费：选择目标合集id:/name:/file:N.json；省略按唯一本地/TTY线上选择；不接受artifact:。",
+        "--yes": "不触发写确认；该命令本身不消费yes，不能从注册推导额外动作。",
+        "--json": "分支JSON：完整已验证合同对象。"
+      }
+    },
+    {
+      "command": "market search",
+      "successOutput": "JSON只读返回本页资源或完整模板目录；TTY显式选择后可继续签约创建展品或提交消费策略。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/market/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "只确认后续显式选择的写入；不会自动选资源、模板或策略，未选择时不写入。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "market show",
+      "successOutput": "本页列表或精确详情；未执行写入。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/market/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "不触发写入或签约。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "node list",
+      "successOutput": "本页列表或精确详情；未执行写入。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/node/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "不触发写入或签约。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit update",
+      "successOutput": "返回精确exhibitId/nodeId、changed、本次fields及读回展品资料；同值不写，未知保留意图供exhibit recover核验。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/exhibit/index.ts",
+        "packages/cli/src/domain/exhibit/info.ts",
+        "packages/cli/src/domain/exhibit/mutation.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：account主体按exhibitId核本人节点，不选择或消费作者resource身份。",
+        "--yes": "仅跳过资料/封面预览后的写确认；不绕过归属、环境、快照、主题限制或同节点pending block，不签约、不支付。",
+        "--json": "返回安全单对象；预览走stderr，不进入提问；取消、拒绝及未知保持各自错误码与恢复语义。"
+      }
+    },
+    {
+      "command": "exhibit properties show",
+      "successOutput": "返回来源只读属性、可写配置定义/覆盖/有效值、自定义信息及可保存的完整intent；不修改来源或作者版本稿。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/exhibit/index.ts",
+        "packages/cli/src/domain/exhibit/properties.ts",
+        "packages/cli/src/domain/exhibit/details.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：account主体按exhibitId核本人节点，不选择或消费作者resource身份。",
+        "--yes": "只读query always/pending allow；不触发写入或签约，不因yes收尾未决。",
+        "--json": "返回安全单对象，保留覆盖空串与默认值的区别；不进入提问，不把未匹配的旧覆盖自动迁移。"
+      }
+    },
+    {
+      "command": "exhibit properties set",
+      "successOutput": "校验file内完整options/custom并确认整表写入、精确读回后返回配置及changed；只读旧覆盖保留，未知保留意图。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/exhibit/index.ts",
+        "packages/cli/src/domain/exhibit/properties.ts",
+        "packages/cli/src/domain/exhibit/mutation.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：account主体按exhibitId核本人节点，不选择或消费作者resource身份。",
+        "--yes": "仅跳过完整options/custom及rewriteProperty预览后的写确认；不绕过文件/来源规则、身份、快照或同节点pending block，不签约、不支付。",
+        "--json": "返回安全单对象；预览走stderr，不进入提问；缺file由parser拒绝，缺整个组不视为清空，取消/拒绝/未知分别表达。"
+      }
+    },
+    {
+      "command": "node create",
+      "successOutput": "精确新节点ID及三字段读回；不创建展品或执行支付。",
+      "sourceRefs": ["packages/cli/src/commands/node/index.ts", "packages/cli/src/domain/node/create.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/节点与展品/节点创建.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点不使用作者身份selector。",
+        "--yes": "不能代替节点创建专用确认；TTY默认取消，非TTY必须给匹配标识的confirm-create。",
+        "--json": "不提问；需全部字段及专用确认，预览走stderr。"
+      }
+    },
+    {
+      "command": "node recover",
+      "successOutput": "默认只读分派创建/资料/访问/删除；apply+yes仅收尾已证明结果，prepared not-sent不是远端已完成。",
+      "sourceRefs": [
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/node/create.ts",
+        "packages/cli/src/domain/node/recover.ts",
+        "packages/cli/src/domain/node/update.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点创建.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点不使用作者身份selector。",
+        "--yes": "仅与操作ID和apply一起确认收尾，不触发平台写入。",
+        "--json": "只输出安全JSON，不提问，缺少收尾确认时拒绝。"
+      }
+    },
+    {
+      "command": "node show",
+      "successOutput": "本人精确节点资料及完整设置JSON；新缺失字段保留未知，不清洗标签。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/node/details.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点与展品不使用作者资源身份selector。",
+        "--yes": "只读查询，不触发节点写入或主题切换。",
+        "--json": "成功本来就是JSON；不提问，仍要求显式数字nodeId。"
+      }
+    },
+    {
+      "command": "node update",
+      "successOutput": "仅显式资料/筛选标签差异的精确读回JSON；同值changed=false，图片阶段与资料阶段区分。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/node/update.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点与展品不使用作者资源身份selector。",
+        "--yes": "仅跳过已明确资料变化的最终确认；不改变节点标识、域名、运营状态或当前主题，不绕过图片及并发校验。",
+        "--json": "成功本来就是JSON；不提问，缺yes且有实际写入时拒绝，同值只读返回。预览走stderr。"
+      }
+    },
+    {
+      "command": "node access set",
+      "successOutput": "显式访问状态/公告变更及独立读回JSON；同值changed=false。",
+      "sourceRefs": [
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/node/service.ts",
+        "packages/cli/src/domain/node/access.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/节点访问与删除.md"
+      ],
+      "semantics": {
+        "--resource": "拒绝：节点命令不接受作者资源选择器。",
+        "--yes": "仅确认显式访问状态/公告写入，不自动删除；同值只读无写。",
+        "--json": "只输出一份安全JSON并使用无交互port；不打开选择菜单。"
+      }
+    },
+    {
+      "command": "node delete",
+      "successOutput": "dry-run只读条件/影响；实际删除须精确本人墓碑确认，未知保留操作ID。",
+      "sourceRefs": [
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/node/service.ts",
+        "packages/cli/src/domain/node/delete.ts",
+        "packages/cli/src/local/nodeOperationPlans.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/节点访问与删除.md"
+      ],
+      "semantics": {
+        "--resource": "拒绝：节点删除必须使用精确nodeId，不能用作者选择器。",
+        "--yes": "不能代替专用nodeName确认；非TTY须confirm-delete与yes；dry-run不写入。",
+        "--json": "强制无交互，一份安全JSON；不可用JSON绕过专用确认或未知保护。"
+      }
+    },
+    {
+      "command": "node theme list",
+      "successOutput": "指定节点的50条主题分页JSON及真实当前指向标记，不猜第一条为当前主题。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/theme.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点与展品不使用作者资源身份selector。",
+        "--yes": "只读查询，不触发激活、签约或翻页选择。",
+        "--json": "必须明确node；只输出指定一页JSON，不打开节点选择或前后页菜单。"
+      }
+    },
+    {
+      "command": "node theme current",
+      "successOutput": "按nodeThemeId读取精确当前主题JSON；只有明确空指向表示无主题，缺字段或不可读则拒绝。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/theme.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点与展品不使用作者资源身份selector。",
+        "--yes": "只读查询，不改变主题状态。",
+        "--json": "必须明确node；不打开节点选择，成功本来就是JSON。"
+      }
+    },
+    {
+      "command": "node theme use",
+      "successOutput": "精确展品及节点、实际当前指向/激活状态、reused及旧主题观察；不承诺后台旧配置永久保留。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/theme.ts",
+        "packages/cli/src/domain/exhibit/mutation.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点与展品不使用作者资源身份selector。",
+        "--yes": "确认明确目标的激活或切换；不替代启用消费策略及节点授权，不自动签约、支付、下架旧主题或清配置。",
+        "--json": "成功本来就是JSON；不提问，有实际激活时需yes，同目标也完整核验后才返回reused。"
+      }
+    },
+    {
+      "command": "exhibit add",
+      "successOutput": "创建响应中的展品ID和本次请求的节点ID、资源ID、版本；不声称已经读回合同、付款或上架。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/auth-cli/src/commands/register.ts",
+        "packages/auth-cli/src/commands/node.ts",
+        "packages/auth-cli/src/domain/resource-to-node/run.ts",
+        "packages/auth-cli/src/domain/resource-to-node/submit.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/README.md",
+        "packages/auth-cli/docs/产品设计/授权服务.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。省略version使用加载时核实并固定的最新已发行版本，不打开版本菜单。"
+      }
+    },
+    {
+      "command": "exhibit list",
+      "successOutput": "本页列表或精确详情；未执行写入。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "不触发写入或签约。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit show",
+      "successOutput": "本页列表或精确详情；未执行写入。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "不触发写入或签约。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit online",
+      "successOutput": "精确主体ID及读回确认的合同/策略/上下架结果；不输出秘密。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit offline",
+      "successOutput": "精确主体ID及读回确认的合同/策略/上下架结果；不输出秘密。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit recover",
+      "successOutput": "操作ID、核验结果及closed；未知保留。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "仅显式apply时确认收尾；默认只读不因yes写入。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit policy list",
+      "successOutput": "本页列表或精确详情；未执行写入。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "不触发写入或签约。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit policy set",
+      "successOutput": "精确主体ID及读回确认的合同/策略/上下架结果；不输出秘密。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit policy template list",
+      "successOutput": "JSON只读返回本页资源或完整模板目录；TTY显式选择后可继续签约创建展品或提交消费策略。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "只确认后续显式选择的写入；不会自动选资源、模板或策略，未选择时不写入。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit policy template apply",
+      "successOutput": "精确主体ID及读回确认的合同/策略/上下架结果；不输出秘密。",
+      "sourceRefs": ["packages/cli/src/bin/program.ts", "packages/cli/src/commands/exhibit/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/COMMANDS.md", "packages/cli/engineering/产品设计/节点与展品/README.md"],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "version show",
+      "successOutput": "已按正式章节分流，local+version冲突拒绝。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/show.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/01-版本信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：线上选择版本时yes使用latest不询问；不是写确认，local仍只读。",
+        "--json": "分支JSON：线上原完整版本DTO；local完整原稿，单JSON无提示；人类版式独立。"
+      }
+    },
+    {
+      "command": "version set",
+      "successOutput": "更新后的本地filePath文本；不上传/发版。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/set.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/02-本地状态.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "显式输入直接修改本地内容，无本命令yes确认；共同多身份路由仍要求精确选择。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "version draft pull",
+      "successOutput": "来源/旧稿摘要与已拉/已覆盖文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/draft.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/05-版本工作稿与独立命令.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "有旧稿时yes确认完整覆盖；无旧稿不询问；不能跳来源版本核验。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "version draft discard",
+      "successOutput": "没有稿/已取消/已丢弃文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/draft.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/05-版本工作稿与独立命令.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "有稿时yes确认丢弃；无稿幂等，TTY默认否；非TTY有稿缺yes拒绝。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "version draft description",
+      "successOutput": "更新稿精确描述文本；首版拒绝。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/description-draft.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/05-版本工作稿与独立命令.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "显式输入直接修改本地内容，无本命令yes确认；共同多身份路由仍要求精确选择。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "version description",
+      "successOutput": "写后精确读回；没有变化changed=false且零PUT。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/description.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/01-版本信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：跳保存描述确认及默认版本选择；yes缺description失败，不猜清空。",
+        "--json": "分支JSON：{version,description,changed}，提示和确认仅stderr；原描述精确字符串。"
+      }
+    },
+    {
+      "command": "version attr add",
+      "successOutput": "文本明确已保存本地工作稿、尚未发行；首次add另说明建稿。JSON为单份精确写回执，不含预览或进度。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/README.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "跳过已定义确认，不跳目标/字段/恢复/权限校验；JSON写入缺yes在领域及身份问答前拒绝，不写稿。",
+        "--json": "成功JSON：action/key/resourceId/draftFile/draftCreated/saved/published:false；写入必须同时--yes且不交互。discard取消为saved:false,cancelled:true。错误仍走统一受控协议。"
+      }
+    },
+    {
+      "command": "version attr set",
+      "successOutput": "文本明确已保存本地工作稿、尚未发行；首次add另说明建稿。JSON为单份精确写回执，不含预览或进度。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/README.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "跳过已定义确认，不跳目标/字段/恢复/权限校验；JSON写入缺yes在领域及身份问答前拒绝，不写稿。",
+        "--json": "成功JSON：action/key/resourceId/draftFile/draftCreated/saved/published:false；写入必须同时--yes且不交互。discard取消为saved:false,cancelled:true。错误仍走统一受控协议。"
+      }
+    },
+    {
+      "command": "version attr rm",
+      "successOutput": "文本明确已保存本地工作稿、尚未发行；首次add另说明建稿。JSON为单份精确写回执，不含预览或进度。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/README.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "跳过已定义确认，不跳目标/字段/恢复/权限校验；JSON写入缺yes在领域及身份问答前拒绝，不写稿。",
+        "--json": "成功JSON：action/key/resourceId/draftFile/draftCreated/saved/published:false；写入必须同时--yes且不交互。discard取消为saved:false,cancelled:true。错误仍走统一受控协议。"
+      }
+    },
+    {
+      "command": "version attr list",
+      "successOutput": "JSON为customAttributes/systemAttributes/analysisAvailable，未填value=null，显式清空仍为空串；文本保留规则行。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "version attr review",
+      "successOutput": "待复核条目文本，不查平台。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "version attr review discard",
+      "successOutput": "文本明确已保存本地工作稿、尚未发行；首次add另说明建稿。JSON为单份精确写回执，不含预览或进度。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/attr.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/01-属性.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/README.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "跳过已定义确认，不跳目标/字段/恢复/权限校验；JSON写入缺yes在领域及身份问答前拒绝，不写稿。",
+        "--json": "成功JSON：action/key/resourceId/draftFile/draftCreated/saved/published:false；写入必须同时--yes且不交互。discard取消为saved:false,cancelled:true。错误仍走统一受控协议。"
+      }
+    },
+    {
+      "command": "version option add",
+      "successOutput": "JSON为key/saved/published/draftFile/draftCreated，本地成功saved=true/published=false；文本明确保存。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/option.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/02-可选配置.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：JSON写入须yes，叶子preflight/action前置拒绝缺项；普通确认及其余校验保留。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "version option set",
+      "successOutput": "JSON为key/saved/published/draftFile/draftCreated，本地成功saved=true/published=false；文本明确保存。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/option.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/02-可选配置.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：JSON写入须yes，叶子preflight/action前置拒绝缺项；普通确认及其余校验保留。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "version option rm",
+      "successOutput": "JSON为key/saved/published/draftFile/draftCreated，本地成功saved=true/published=false；文本明确保存。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/option.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/02-可选配置.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：JSON写入须yes，叶子preflight/action前置拒绝缺项；普通确认及其余校验保留。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "version option list",
+      "successOutput": "JSON为本地稿可选配置描述符数组，空数组[]；文本保留原行格式。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/option.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/版本表单/02-可选配置.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "create-version",
+      "successOutput": "JSON为resourceId/outcome/version/draftRetained，真实区分prepared/cancelled/published；文本原文案。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/create-version.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/创建/02-Step2-发行版本.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：yes提交首版；prepare仅备稿；reset须另确认丢旧稿，yes只跳对应确认，不改变路由。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "update-version",
+      "successOutput": "JSON为resourceId/outcome/version/draftRetained，成功提交仅published带版本号；文本原文案。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/version/update-version.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/更新版本/01-更新版本.md",
+        "packages/cli/engineering/产品设计/存储空间.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：yes提交且必须显式version或bump方向；底不符拒绝，reset有损确认另行处理。",
+        "--json": "消费：stdout单份成功JSON；具体字段依COMMANDS“已明确的成功JSON输出”，缺省/取消/拒绝分开表达，不进入菜单或绕过yes及既有门禁。"
+      }
+    },
+    {
+      "command": "update",
+      "successOutput": "完整已核listing结果JSON或文本摘要。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/listing/update.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/02-资源信息.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：最终保存确认；无修改参数时yes失败，不能用yes猜值。",
+        "--json": "分支JSON：{resourceId,changed,listing}的正式白名单投影；无onCurrent文本，确认/提示stderr。"
+      }
+    },
+    {
+      "command": "policy list",
+      "successOutput": "完整类型链+全部已有策略文本，不分页。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/policy/list.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "policy template list",
+      "successOutput": "普通TTY分页选择后可一路创建；json只读完整目录。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "TTY仍需选模板、编辑与预览，yes仅跳最终创建确认；非TTY列表不因yes写入。",
+        "--json": "分支JSON：schemaVersion/subject/templates全量快照，完全只读，不分页不进入编辑。"
+      }
+    },
+    {
+      "command": "policy template info",
+      "successOutput": "普通文本详情+可复制命令；json单模板信封。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "分支JSON：相同目录信封，templates恰一项，完整参数描述符及指纹。"
+      }
+    },
+    {
+      "command": "policy template apply",
+      "successOutput": "非JSON保留最终译文/策略名称/启用结果；JSON追加并读回确认后仅一个单行{schemaVersion:1,templateId,policyName,status:\"enabled\"}，不虚构policyId。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/policy/template.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/09-参数化策略模板.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "非TTY或JSON必须yes+指纹+名称+全部参数；非JSON的TTY仍需编辑/预览，yes只跳最终创建确认。",
+        "--json": "即使TTY也使用显式脚本模式；成功仅schemaVersion/templateId/policyName/status，错误仍{code,message}且退出1，stdout无译文、预览或中文成功行。"
+      }
+    },
+    {
+      "command": "policy set",
+      "successOutput": "已启用/停用授权策略文本。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/policy/set.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：跳过显式启用/停用确认；否则直接Inquirer confirm，默认是；不绕过最后启用策略保护。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "validate",
+      "successOutput": "上架预检文本，失败退出非零，无写入。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/shelf/validate.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/05-上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "无写确认；仅共同单资源路由在多身份时禁止yes替代精确选择。",
+        "--json": "仅统一受控错误JSON已确认；成功仍为本文列出的文本/空输出，不承诺额外成功JSON结构。"
+      }
+    },
+    {
+      "command": "online",
+      "successOutput": "单JSON回执或上/下架文本，最多一次状态写。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/shelf/online.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/05-上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "分支JSON：{resourceId,status,changed}；实际幂等状态保留，确认/菜单只stderr。"
+      }
+    },
+    {
+      "command": "offline",
+      "successOutput": "单JSON回执或上/下架文本，最多一次状态写。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/shelf/offline.ts",
+        "packages/cli/src/core/errors.ts",
+        "packages/cli/src/domain/env.ts",
+        "packages/cli/src/local/context.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/ARCHITECTURE/01-账号.md",
+        "packages/cli/engineering/产品设计/ARCHITECTURE/08-多资源本地状态、选择与产物路径.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/PHASE/单资源/管理/05-上下架.md"
+      ],
+      "semantics": {
+        "--resource": "消费：以--resource精确选择单资源；省略按ARCH08唯一/TTY/非TTY规则，不能选标题。",
+        "--yes": "消费：跳过本次已定义的最终确认；不跳目标、字段、恢复或权限校验。",
+        "--json": "分支JSON：{resourceId,status,changed}；实际幂等状态保留，确认/菜单只stderr。"
+      }
+    },
+    {
+      "command": "storage usage",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage bucket list",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage bucket show",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage bucket create",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage bucket remove",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage list",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage show",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage upload",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage remove",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "storage recover",
+      "successOutput": "本人存储空间或对象的精确读回结果/只读恢复结果；不发行资源。",
+      "sourceRefs": ["packages/cli/src/commands/storage/index.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "显式拒绝：存储不使用作者身份selector。",
+        "--yes": "仅与操作ID和apply确认收尾，不重发请求。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "version draft import-storage",
+      "successOutput": "选定元数据组原子写入工作稿；不改变文件来源或提交版本。",
+      "sourceRefs": ["packages/cli/src/commands/version/draft.ts"],
+      "designRefs": ["packages/cli/engineering/产品设计/存储空间.md"],
+      "semantics": {
+        "--resource": "选择当前作者资源身份，按原规则复核。",
+        "--yes": "确认明确选择的预览，不跳owner/env/字段/合同/未知结果保护。",
+        "--json": "稳定JSON；不提问，必要确认由显式yes提供，预览stderr。"
+      }
+    },
+    {
+      "command": "exhibit version set",
+      "successOutput": "精确展品ID、实际展示版本、自动更新状态及是否未变更；不发行、不签约、不输出秘密。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/exhibit/index.ts",
+        "packages/cli/src/domain/exhibit/version.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit version auto",
+      "successOutput": "精确展品ID、实际展示版本、自动更新状态及是否未变更；不发行、不签约、不输出秘密。",
+      "sourceRefs": [
+        "packages/cli/src/bin/program.ts",
+        "packages/cli/src/commands/exhibit/index.ts",
+        "packages/cli/src/domain/exhibit/version.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/COMMANDS.md",
+        "packages/cli/engineering/产品设计/节点与展品/发行后编辑与主题管理.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点展品不使用作者身份selector。",
+        "--yes": "显式确认选定写入；不选择策略、不支付、不放宽校验。",
+        "--json": "返回安全JSON；不进入提问或翻页，预览走stderr。"
+      }
+    },
+    {
+      "command": "exhibit collection type list",
+      "successOutput": "JSON返回主体5的类型树、完整路径和code，最终创建仍复验启用叶子。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/types.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "只读查询不消费写确认，不增加平台写入。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection create",
+      "successOutput": "JSON返回读回核验的自建合集身份、节点、类型和展示方向，不签约或创建作者稿。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/create.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection list",
+      "successOutput": "JSON返回本人节点主体5的50条分页、总数及上下页标记。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/access.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "只读查询不消费写确认，不增加平台写入。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection show",
+      "successOutput": "JSON返回精确节点自建合集及展示方向，拒绝作者合集展品。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/access.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "只读查询不消费写确认，不增加平台写入。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection item list",
+      "successOutput": "JSON返回成员分页及节点侧授权观察，未知授权不当成true，不展开合同策略。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/items.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "只读查询不消费写确认，不增加平台写入。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection item add",
+      "successOutput": "JSON返回实际成员状态、failedIds和changed；部分失败退出非零，不自动补发或签约。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/items.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection item remove",
+      "successOutput": "JSON返回核验后的成员关系状态，只解除所选关系，不删除展品或合同。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/items.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection sort move",
+      "successOutput": "JSON返回核验后的条目ID顺序，不更改成员授权。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/sort.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection sort quick",
+      "successOutput": "JSON返回平台确认及读回的实际顺序，不由CLI重算中文排序。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/sort.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection sort direction",
+      "successOutput": "JSON返回目录展示方向，不修改条目排序键。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/sort.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection auto show",
+      "successOutput": "JSON返回自动收录规则；未配置明确为null。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/autoCollect.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "只读查询不消费写确认，不增加平台写入。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection auto set",
+      "successOutput": "JSON返回完整规则及启用状态，不回扫或移除已有成员。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/autoCollect.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection auto on",
+      "successOutput": "JSON返回已开启的既有完整规则；未配置时拒绝，不造空规则。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/autoCollect.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    },
+    {
+      "command": "exhibit collection auto off",
+      "successOutput": "JSON返回已关闭的既有完整规则，保留条件和成员。",
+      "sourceRefs": [
+        "packages/cli/src/commands/exhibit/collection.ts",
+        "packages/cli/src/commands/node/index.ts",
+        "packages/cli/src/domain/exhibit/collection/autoCollect.ts"
+      ],
+      "designRefs": [
+        "packages/cli/engineering/产品设计/节点与展品/节点自建展品合集.md",
+        "packages/cli/engineering/产品设计/COMMANDS.md"
+      ],
+      "semantics": {
+        "--resource": "显式拒绝：节点自建展品合集不消费作者资源选择器，不读写N.json或版本稿。",
+        "--yes": "跳过本次写入确认；不跳字段、本人节点、主体5、并发和未决校验，不授权或付款。",
+        "--json": "成功输出唯一结构化JSON，提示走stderr；不进入节点、类型或字段补填菜单，必需选择须明确提供。"
+      },
+      "reviewedAt": "2026-11-15",
+      "reviewBasis": "用户要求补齐节点自建展品合集；现行EC01–EC08需求/设计及命令契约，不是实际业务PASS。"
+    }
+  ],
+  "amendment": {
+    "reviewedAt": "2026-11-10",
+    "baseline": "de22dc7",
+    "author": "/root/iteration_small_fixes",
+    "kind": "fixed-0.8.0-source-and-design-extension-not-business-PASS",
+    "commands": [
+      "node show",
+      "node update",
+      "node theme list",
+      "node theme current",
+      "node theme use",
+      "collection item auth resolve"
+    ],
+    "existingChanged": ["collection item add", "collection publish resume", "node recover"]
+  },
+  "lastAmendedAt": "2026-11-12",
+  "amendmentScope": [
+    "collection form schema",
+    "node show",
+    "node update",
+    "node access set",
+    "node delete",
+    "node recover",
+    "resource show",
+    "exhibit online",
+    "policy template apply",
+    "collection policy template apply",
+    "collection item add",
+    "exhibit update",
+    "exhibit properties show",
+    "exhibit properties set"
+  ]
+}

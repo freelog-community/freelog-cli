@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "master",
+  "updateInternalDependencies": "patch",
+  "privatePackages": { "version": true, "tag": false },
+  "ignore": [
+    "@freelog-cli/template-package-js",
+    "@freelog-cli/template-package-react",
+    "@freelog-cli/template-package-vue",
+    "@freelog-cli/template-vite-react",
+    "@freelog-cli/template-vite-react-ts",
+    "@freelog-cli/template-vite-vue",
+    "@freelog-cli/template-vite-vue-ts"
+  ]
+}
