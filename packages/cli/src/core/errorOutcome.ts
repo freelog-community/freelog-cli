@@ -28,7 +28,6 @@ const codes: Partial<Record<FailureCategory, readonly string[]>> = {
     'CLI_ARGUMENTS_EXCESS',
     'CLI_OPTION_CONFLICT',
     'CLI_PARSE_ERROR',
-    'AUTH_ENV_UNSUPPORTED',
     'ENV_INVALID',
     'NODE_VERSION_UNSUPPORTED',
     'LOGIN_PHONE_INVALID',

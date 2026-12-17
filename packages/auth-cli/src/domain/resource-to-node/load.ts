@@ -2,6 +2,7 @@ import { fetchAutoUpdateStatus, fetchResourceInfo, fetchPublishedVersions } from
 import { fetchNodeInfo } from '../../api/nodes.js';
 import { listPresentablesByResource } from '../../api/presentables.js';
 import type { HttpClient } from '../../http/client.js';
+import { resolveConsoleBaseUrl } from '../../http/env.js';
 import { AuthCliError } from '../../errors.js';
 import type { ResourceInfo, ResourcePolicy } from '../../types.js';
 import { AuthCommandError } from '../../module/error.js';
@@ -61,13 +62,14 @@ export async function loadSigningContext(input: ExhibitAddInput, node: OwnedNode
       onlineStatus: duplicate[0].onlineStatus,
     };
   }
-  const browser = () =>
-    new AuthCommandError(
-      `授权包暂不支持必要上抛；请在浏览器以节点 ${node.nodeId} 签入来源 ${source.resourceId}：https://console.${input.runtime.account.env === 'dev' ? 'devfreelog.com' : 'testfreelog.com'}/node`,
+  if (source.baseUpcastResources.length) {
+    const consoleUrl = resolveConsoleBaseUrl(input.runtime.account.env);
+    throw new AuthCommandError(
+      `该来源需办理上游授权。请在 Freelog Console 将来源 ${source.resourceId} 签入节点 ${node.nodeId}（${consoleUrl}/node）。`,
       'AUTH_SCENE_BROWSER_REQUIRED',
       { category: 'other' },
     );
-  if (source.baseUpcastResources.length) throw browser();
+  }
   const version = input.version ?? (source.subjectType === 4 ? '1.0.0' : source.latestVersion);
   if (!(await publishedVersions({ ...input, resource: source })).includes(version))
     throw new AuthCommandError('来源版本不是有效的已发行版本', 'EXHIBIT_VERSION_INVALID', {

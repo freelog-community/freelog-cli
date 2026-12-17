@@ -41,6 +41,29 @@ const intent = () => ({
   },
 });
 
+it('生产授权上下文的操作快照保留生产环境并与测试记录隔离', async () => {
+  const { journal: testJournal } = createAuthRuntime({ cwd: homeDir, homeDir });
+  const testRecord = testJournal.create(intent());
+  logoutAccount({ cwd: homeDir, homeDir });
+  applyCliEnv({ flag: 'prod' });
+  await loginAccount({
+    cwd: homeDir,
+    homeDir,
+    loginName: 'synthetic',
+    password: 'synthetic',
+    loginApi: async () => ({ ret: 0, errCode: 0, data: { userId: 7, username: 'synthetic', token: 'synthetic-prod' } }),
+  });
+  const { account, journal } = createAuthRuntime({ cwd: homeDir, homeDir });
+  expect(account).toEqual({ env: 'prod', userId: 7 });
+  expect(journal.list()).toEqual([]);
+  const prodRecord = journal.create(intent());
+  expect(prodRecord.operation.env).toBe('prod');
+  expect(journal.list()).toEqual([prodRecord]);
+  journal.close(prodRecord);
+  expect(journal.list()).toEqual([]);
+  expect(listRemoteOperations({ homeDir, env: 'test', userId: 7 })).toMatchObject([{ sha256: testRecord.sha256 }]);
+});
+
 it('模块的unknown意图仍经过原严格schema，不能新增kind或绕过完整计划', () => {
   const { journal } = createAuthRuntime({ cwd: homeDir, homeDir });
   expect(() => journal.create({ ...intent(), kind: 'anything' })).toThrowError(

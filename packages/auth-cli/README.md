@@ -41,7 +41,7 @@ sequenceDiagram
 
 ### 运行上下文
 
-- `account`：执行时绑定的userId及dev/test；`assertAccount()`在异步等待后的写入和收尾前重核。主CLI保留prod门禁，不传第二份token或凭据文件。
+- `account` 提供当前环境（`prod`、`dev` 或 `test`）和用户 ID。`assertAccount()` 在异步等待后的写入和收尾前重核同一环境与账号。生产环境支持用 `exhibit add` 签入资源，须在网页办理的步骤使用该环境的 Console。凭据由宿主的共享请求实例管理。
 - `sdk`：保留宿主已配置的完整tools-lib SDK协议字段。包的请求统一在 `src/api/` 按 `/v数字/key` 分文件，用函数显式封装方法和完整路径，通过同一SDK的 `FUtil.Request` 通用传输发送，不直接调用SDK已封装业务接口。增加普通授权请求不需要主CLI增补URL开关。当前宿主固定同一模块单实例，保留真实错误类型和认证配置；不支持通过替换sdk字段注入另一套传输。
 - `prompts/reporter/yes`：统一交互与通道。yes只代表明确确认，不代选策略或跳业务校验；纯JSON缺参受控报错。
 - `journal`：保留协议v3字段，供其它宿主能力使用；`exhibit add`不调用。

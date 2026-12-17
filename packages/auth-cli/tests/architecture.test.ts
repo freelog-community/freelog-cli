@@ -36,6 +36,8 @@ it('keeps registration, command execution, domain and endpoint dependencies sepa
           relative !== 'http/request.ts'
         ) {
           const permittedBindings: Record<string, string> = {
+            // 浏览器指引沿用平台环境域名，实际请求仍统一由 http/request.ts 发出。
+            'http/env.ts': '{ FUtil }',
             // 仅核对成功信封；HTTP状态不能解释为资源不存在。
             'domain/resource-to-node/queries.ts': '{ classifyApiResponse }',
             'domain/resource-to-node/submit.ts': '{ ApiResponseError, classifyApiResponse }',

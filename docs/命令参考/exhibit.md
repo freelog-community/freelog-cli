@@ -215,7 +215,7 @@ freelog-cli exhibit collection item list "<合集ID>" --page 1 --json
 
 ## exhibit collection item add
 
-收录 1 至 100 个本节点普通展品。先在 [Freelog Console](https://console.freelog.cn/) 将市场资源签入生产节点，再选择要收录的展品。
+收录 1 至 100 个本节点普通展品。如需从市场新增展品，按[首次签入](../常见任务示例/节点与展品.md#首次签入)选择办理方式。
 
 ### 语法
 
@@ -1048,7 +1048,7 @@ freelog-cli exhibit policy template apply "<展品ID>" "<模板ID>" --name "消�
 
 ## exhibit add
 
-正式包会引导你在 [Freelog Console](https://console.freelog.cn) 将普通资源或资源合集首次签入节点。完成后，可用 [exhibit list](#exhibit-list) 和 [exhibit show](#exhibit-show) 核对展品。
+1.0.0-rc.2 可用本命令首次签入普通资源或资源合集。普通资源默认采用最新已发行版本，资源合集固定使用 `1.0.0`。使用 1.0.0 时，在 [Freelog Console](https://console.freelog.cn) 办理首次签入。完成后，可用 [exhibit list](#exhibit-list) 和 [exhibit show](#exhibit-show) 核对展品。
 
 普通资源签入后成为展品，资源合集签入后成为签约展品合集。授权、应用合同和支付见[办理入口](../常见任务示例/README.md#办理授权与支付)。
 

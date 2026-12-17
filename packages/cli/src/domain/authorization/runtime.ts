@@ -13,7 +13,6 @@ import {
 } from '../../local/remoteOperations';
 import { rawServiceAPI } from '../../platform/api';
 import { requireAuth } from '../account/requireAuth';
-import { authorizationConsoleUrl } from './browser';
 import { getEnv } from '../env';
 
 /** 也供旧恢复入口使用；参数属于宿主适配，绝不传入授权包。 */
@@ -26,12 +25,6 @@ export function createAuthRuntime(input: {
   reporter?: AuthRuntime['reporter'];
 }): AuthRuntime {
   const env = getEnv();
-  if (env === 'prod') {
-    throw new CliError(
-      `生产环境请到 Freelog Console 办理首次签入展品：${authorizationConsoleUrl(env)}/node`,
-      'AUTH_ENV_UNSUPPORTED',
-    );
-  }
   const account = Object.freeze({ env, userId: requireAuth(input).userId });
   const scope = { ...account, ...(input.homeDir ? { homeDir: input.homeDir } : {}) };
   const assertAccount = () => {

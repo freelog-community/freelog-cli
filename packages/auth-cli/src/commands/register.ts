@@ -6,9 +6,7 @@ import { executeNodeSigningCommand, type NodeSigningOptions } from './node.js';
 /** 注册已实现的节点签入叶子；业务在 action 执行时才开始。 */
 export function registerNodeSigningCommand(host: AuthCommandHost): void {
   const command = new Command('add')
-    .description(
-      '将普通资源或资源合集签入本人节点，资源合集签入后成为签约展品合集。生产节点首次签入请使用 Freelog Console。',
-    )
+    .description('将普通资源或资源合集签入本人节点，资源合集签入后成为签约展品合集。')
     .argument('<source>', '普通资源或资源合集的 ID 或完整授权标识')
     .option('--node <id>')
     .option('--name <name>')

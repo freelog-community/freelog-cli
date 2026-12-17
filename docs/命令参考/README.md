@@ -38,7 +38,7 @@ freelog-cli version attr add --help
 
 ## 环境与配置来源优先级
 
-CLI 1.0.0 只连接生产环境。执行前核对账号、工程和线上目标。首次将资源签入生产节点时，请在 Freelog Console 办理。
+CLI 1.0.0 只连接生产环境。执行前核对账号、工程和线上目标。签入展品前查阅[版本支持范围](../版本记录.md#版本与能力支持范围)。
 
 | 项目 | 实际优先顺序 | 例外和限制 |
 |---|---|---|
@@ -258,7 +258,7 @@ Agent／脚本按本页的输出约定、退出码及各命令的“输出与错
 | `exhibit policy set` | 启用或停用展品消费策略 | [exhibit](./exhibit.md#exhibit-policy-set) |
 | `exhibit policy template list` | 浏览可用于展品的策略模板 | [exhibit](./exhibit.md#exhibit-policy-template-list) |
 | `exhibit policy template apply` | 从指定模板创建展品消费策略 | [exhibit](./exhibit.md#exhibit-policy-template-apply) |
-| `exhibit add` | 正式包的首次签入入口指向 Console | [exhibit](./exhibit.md#exhibit-add) |
+| `exhibit add` | 将普通资源或资源合集签入本人节点（1.0.0-rc.2） | [exhibit](./exhibit.md#exhibit-add) |
 
 <a id="节点展品合集" name="节点展品合集"></a>
 

@@ -99,7 +99,7 @@ describe('批准命令表面契约', () => {
     expect(help).toContain('普通资源或资源合集');
     expect(help).toContain('签约展品合集');
     expect(help).toMatch(/资源合集固定\s+1\.0\.0/u);
-    expect(help).toMatch(/生产节点首次签入请使用\s+Freelog\s+Console/u);
+    expect(help).toContain('必要上抛暂请去浏览器办理');
     expect(help).not.toMatch(/作者合集|单资源/);
   });
 

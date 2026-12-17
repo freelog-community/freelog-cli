@@ -230,13 +230,96 @@ it('默认生产可创建节点并查看本人存储空间，SDK 请求走生产
   expect(requests.at(-1)).toBe('get /v2/storages/buckets');
 });
 
-it('生产环境的首次签入在发请求前给出 Console 指引', async () => {
-  const adapter = vi.fn(async () => {
-    throw new Error('Unexpected synthetic request');
+const signingArgs = ['exhibit', 'add', 'source', '--node', '123', '--name', 'sample', '--sign-policy', 'source=free'];
+
+function mockSigningPlatform(subjectType: 1 | 4, baseUpcastResources: unknown[] = []) {
+  const create = vi.fn((_body: unknown) => ({ presentableId: 'new-exhibit' }));
+  FUtil.Axios.defaults.adapter = async (config) => {
+    expect(config.baseURL).toBe('https://api.freelog.cn');
+    expect(config.headers.get('Authorization')).toBe('synthetic');
+    const request = `${config.method} ${config.url}`;
+    let data: unknown;
+    switch (request) {
+      case 'get /v2/nodes/123':
+        data = { nodeId: 123, nodeName: 'my-node', nodeTitle: '我的节点', ownerUserId: 7 };
+        break;
+      case 'get /v2/resources/source':
+        data = {
+          resourceId: 'source',
+          resourceName: 'alice/source',
+          resourceTitle: '来源资源',
+          subjectType,
+          resourceTypeCode: 'RT005001',
+          latestVersion: '2.0.0',
+          policies: [{ policyId: 'free', policyName: '免费策略', policyText: 'FOR PUBLIC', status: 1 }],
+          baseUpcastResources,
+        };
+        break;
+      case 'get /v2/resources/source/versions':
+        data = [{ resourceId: 'source', version: '2.0.0' }];
+        break;
+      case 'get /v2/presentables/list':
+        data = [];
+        break;
+      case 'get /v2/resources/types/getInfoByCode':
+        data = { presentableConfig: { versionShowMode: 0 } };
+        break;
+      case 'get /v2/presentables/detail':
+        data = null;
+        break;
+      case 'post /v2/presentables':
+        data = create(JSON.parse(config.data));
+        break;
+      default:
+        throw new Error(`Unexpected synthetic request ${request}`);
+    }
+    return { config, status: 200, statusText: 'OK', headers: {}, data: { ret: 0, errCode: 0, data } };
+  };
+  return create;
+}
+
+it.each([
+  [1, '2.0.0'],
+  [4, '1.0.0'],
+] as const)('正式包向生产节点签入来源类型 %i，使用版本 %s', async (subjectType, version) => {
+  vi.spyOn(metadata, 'packageVersion').mockReturnValue('1.0.0');
+  await loginFixture('prod');
+  const create = mockSigningPlatform(subjectType);
+  expect(await run([...signingArgs, '--yes'], true)).toMatchObject({
+    exit: 0,
+    output: { exhibitId: 'new-exhibit', nodeId: 123, resourceId: 'source', version, reused: false },
   });
+  expect(create).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      nodeId: 123,
+      resourceId: 'source',
+      version,
+      batchSignContracts: [{ resourceId: 'source', subjectType, policyIds: ['free'] }],
+    }),
+  );
+});
+
+it('生产签入遇到必要上抛时指向生产 Console，并且不创建展品', async () => {
+  vi.spyOn(metadata, 'packageVersion').mockReturnValue('1.0.0');
+  await loginFixture('prod');
+  const create = mockSigningPlatform(1, [{ resourceId: 'upstream' }]);
+  expect(await run([...signingArgs, '--yes'], true)).toMatchObject({
+    output: {
+      code: 'AUTH_SCENE_BROWSER_REQUIRED',
+      message: expect.stringContaining('https://console.freelog.cn/node'),
+    },
+  });
+  expect(create).not.toHaveBeenCalled();
+});
+
+it('正式包签入无法使用 dev 的登录选择器', async () => {
+  vi.spyOn(metadata, 'packageVersion').mockReturnValue('1.0.0');
+  await loginFixture('dev');
+  const get = vi.fn();
+  const adapter = vi.fn();
+  setCredentialStoreForTests({ get, set: vi.fn(), delete: vi.fn() });
   FUtil.Axios.defaults.adapter = adapter;
-  expect(await run(['exhibit', 'add', 'source', '--node', '123', '--name', 'sample'])).toMatchObject({
-    output: { code: 'AUTH_ENV_UNSUPPORTED', message: expect.stringContaining('https://console.freelog.cn/node') },
-  });
+  expect(await run([...signingArgs, '--yes'], true)).toMatchObject({ exit: 3, output: { code: 'AUTH_ENV_MISMATCH' } });
+  expect(get).not.toHaveBeenCalled();
   expect(adapter).not.toHaveBeenCalled();
 });

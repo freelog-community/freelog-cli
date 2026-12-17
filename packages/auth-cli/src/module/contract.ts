@@ -1,9 +1,10 @@
 /** 内置授权模块的宿主边界。只有执行命令时取运行上下文；包不接收凭据文件或本地工作稿。 */
 import type { FServiceAPI } from '@freelog-cli/tools-lib2/node';
 import type { Command } from 'commander';
+import type { AuthEnv } from '../types.js';
 
 export const AUTH_MODULE_PROTOCOL = 5 as const;
-export type AccountScope = Readonly<{ env: 'dev' | 'test'; userId: number }>;
+export type AccountScope = Readonly<{ env: AuthEnv; userId: number }>;
 export type JournalSnapshot = {
   sha256: string;
   operation: Record<string, unknown> & {
@@ -12,7 +13,7 @@ export type JournalSnapshot = {
     targetId: string;
     sourceId: string;
     targetType: 1 | 2 | 4;
-    env: 'dev' | 'test';
+    env: AuthEnv;
     userId: number;
     state: 'prepared' | 'sending' | 'rejected';
   };

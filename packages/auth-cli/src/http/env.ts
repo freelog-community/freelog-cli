@@ -1,3 +1,4 @@
+import { FUtil } from '@freelog-cli/tools-lib2/node';
 import type { AuthEnv } from '../types.js';
 import { AuthCliError } from '../errors.js';
 
@@ -12,6 +13,10 @@ export function resolveApiBaseUrl(env: AuthEnv): string {
     throw new AuthCliError('该环境没有默认传输配置，请由宿主注入HTTP适配', 'INVALID_INIT');
   }
   return base;
+}
+
+export function resolveConsoleBaseUrl(env: AuthEnv): string {
+  return `https://console${FUtil.Domain.getEnvSuffix(env)}`;
 }
 
 export function isAuthEnv(value: string): value is AuthEnv {

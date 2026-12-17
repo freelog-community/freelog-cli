@@ -2,8 +2,6 @@ import { withCommandExecution } from '../shared/execution';
 import { Command } from 'commander';
 import { terminalPrompts } from '../../adapters/terminalInteraction';
 import { readSharedOptions } from '../../core/cliArgs';
-import { authorizationConsoleUrl } from '../../domain/authorization/browser';
-import { getEnv } from '../../domain/env';
 import { searchMarket, showMarketResource, marketVersions } from '../../domain/market/service';
 import { PAGE_OPTION_DESCRIPTION, pageNumber } from '../../core/pagination';
 import { nodeOptions, output } from '../node';
@@ -45,12 +43,7 @@ export function createMarketCommand(): Command {
         const source = data.data.find((row) => row.resourceId === selection);
         if (!source) return;
         output(source);
-        const env = getEnv();
-        console.error(
-          env === 'prod'
-            ? `请在 Freelog Console 的资源市场搜索 ${source.resourceName}，打开资源详情并签约到节点：${authorizationConsoleUrl(env)}`
-            : `签约到节点请另行执行：freelog-cli exhibit add ${source.resourceId} --node <节点ID> --name <展品标识> --version <精确版本> --sign-policy ${source.resourceId}=<策略ID> --yes`,
-        );
+        console.error(`签约到节点请另行执行：freelog-cli exhibit add ${source.resourceId}`);
         return;
       }
     });

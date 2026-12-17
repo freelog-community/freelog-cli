@@ -203,6 +203,38 @@ describe('节点展品命令边界与交互', () => {
     expect(log).toHaveBeenCalledTimes(1);
     expect(JSON.parse(log.mock.calls[0]![0])).toMatchObject({ data: [], page: 1 });
   });
+  it('生产市场交互中选中资源后给出展品签入命令', async () => {
+    const resource = {
+      resourceId: '6af00a000000000000000001',
+      resourceName: 'author/game',
+      resourceTitle: 'Game',
+      subjectType: 1 as const,
+      resourceTypeCode: 'RT005001',
+      latestVersion: '1.0.0',
+      status: 1,
+    };
+    vi.spyOn(market, 'searchMarket').mockResolvedValue({
+      page: 1,
+      pageSize: 50,
+      total: 1,
+      hasPrevious: false,
+      hasNext: false,
+      data: [resource],
+    });
+    vi.spyOn(terminalPrompts, 'isInteractive').mockReturnValue(true);
+    vi.spyOn(terminalPrompts, 'selectQuestion').mockResolvedValue(resource.resourceId);
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    applyCliEnv({ flag: 'prod' });
+    try {
+      await createMarketCommand().parseAsync(['search', 'game'], { from: 'user' });
+      expect(error).toHaveBeenCalledExactlyOnceWith(
+        `签约到节点请另行执行：freelog-cli exhibit add ${resource.resourceId}`,
+      );
+    } finally {
+      resetEnvForTests();
+    }
+  });
   it('展品template list JSON为完整上下文目录，没有选择或写入', async () => {
     const read = vi
       .spyOn(policy, 'exhibitTemplateCatalog')
