@@ -1,6 +1,6 @@
 {
   "name": "@freelog/cli",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.1",
   "description": "Freelog CLI for publishing and managing resources, themes, plugins and collections",
   "keywords": [
     "freelog",

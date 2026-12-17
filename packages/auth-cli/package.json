@@ -1,6 +1,6 @@
 {
   "name": "@freelog-cli/auth-cli",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "private": true,
   "description": "Freelog authorization CLI — sign resource/collection policies to a node (create presentable)",
   "keywords": [

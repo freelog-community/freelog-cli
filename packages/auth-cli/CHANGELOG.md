@@ -1,5 +1,11 @@
 # @freelog-cli/auth-cli
 
+## 0.11.0
+
+### Minor Changes
+
+- 24b1142: 修复生产环境的展品签入拦截。可用 `freelog-cli exhibit add` 将普通资源或资源合集签入本人节点。需要在网页办理上游授权时，CLI 会提供当前环境的 Console 地址。
+
 ## 0.10.2
 
 ### Patch Changes

@@ -88,24 +88,27 @@ test('public glossary and task navigation distinguish resources from the two exh
   assert.match(taskIndex, /^## 存储空间\r?$/mu);
 });
 
-test('repository and npm READMEs describe the production launch without sending production users to exhibit add', () => {
+test('repository and npm READMEs reflect the formal CLI environment and exhibit signing entry', () => {
   const root = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
   const npm = readFileSync(new URL('../../packages/cli/README.md', import.meta.url), 'utf8');
+  const { version } = JSON.parse(readFileSync(new URL('../../packages/cli/package.json', import.meta.url)));
+  const handbookVersion = version.split('-')[0];
   const taskRows = root.split(/\r?\n/u).filter((line) => /^\|.*\]\(\.\/docs\//u.test(line));
   assert.ok(taskRows.some((row) => row.includes('资源合集') && row.includes('/合集发布.md')));
   assert.ok(taskRows.some((row) => row.includes('存储') && row.includes('/存储文件发行.md')));
   assert.ok(taskRows.every((row) => !row.includes('资源合集') || !row.includes('存储')));
   assert.doesNotMatch(root, /CLI 仍拦截生产请求/u);
-  assert.match(npm, /1\.0\.0 只连接生产环境/u);
-  assert.match(npm, /首次将资源签入生产节点时，在 Console 办理/u);
-  assert.doesNotMatch(npm, /freelog-cli exhibit add/u);
+  assert.ok(npm.includes(`CLI ${handbookVersion} 只连接生产环境`));
+  assert.match(npm, /freelog-cli exhibit add/u);
 });
 
 test('手册首页的版本与版本页一致，操作恢复紧跟故障排查', () => {
   const home = readFileSync(new URL('../../docs/README.md', import.meta.url), 'utf8');
   const versionPage = readFileSync(new URL('../../docs/版本记录.md', import.meta.url), 'utf8');
   const version = /^cliVersion: '([0-9]+\.[0-9]+\.[0-9]+)'\r?$/mu.exec(versionPage)?.[1];
+  const packageVersion = JSON.parse(readFileSync(new URL('../../packages/cli/package.json', import.meta.url))).version;
   assert.ok(version, '同步站点从版本页读取手册版本');
+  assert.equal(version, packageVersion.split('-')[0]);
   assert.ok(home.includes(`本手册适用于 CLI ${version}。`));
   assert.ok(versionPage.includes(`@freelog/cli@${version}`));
   assert.match(home, /## 查询入口[\s\S]*?- \[故障排查\][^\r\n]*\r?\n- \[操作恢复\]/u);

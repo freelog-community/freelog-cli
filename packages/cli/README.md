@@ -14,10 +14,7 @@ freelog-cli --help
 
 ## 开始使用
 
-使用 CLI 创建节点、管理存储空间、发行或更新资源。按[任务总览](https://widget-docs.freelog.cn/cli/常见任务示例/)选择流程，能力边界见[版本记录](https://widget-docs.freelog.cn/cli/版本记录.html)。
-
-- **1.0.0-rc.2** 支持使用 `exhibit add` 将普通资源或资源合集签入本人节点。
-- CLI 1.0.0 只连接生产环境。首次将资源签入生产节点时，在 Console 办理，之后可用 CLI 管理展品。
+CLI 1.0.1 只连接生产环境。使用 CLI 创建节点、管理存储空间、发行或更新资源。用 `freelog-cli exhibit add` 将普通资源或资源合集签入本人节点。按[任务总览](https://widget-docs.freelog.cn/cli/常见任务示例/)选择流程，能力边界见[版本记录](https://widget-docs.freelog.cn/cli/版本记录.html)。
 
 让 AI 代办时，提供工作目录、要操作的对象和本机 CLI 版本。结果未知时先按[操作恢复](https://widget-docs.freelog.cn/cli/参考与排障/操作恢复.html)核对。
 

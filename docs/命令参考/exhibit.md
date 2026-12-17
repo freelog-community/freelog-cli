@@ -215,7 +215,7 @@ freelog-cli exhibit collection item list "<合集ID>" --page 1 --json
 
 ## exhibit collection item add
 
-收录 1 至 100 个本节点普通展品。如需从市场新增展品，按[首次签入](../常见任务示例/节点与展品.md#首次签入)选择办理方式。
+收录 1 至 100 个本节点普通展品。如需从市场新增展品，先用 [exhibit add](#exhibit-add) 签入节点，再选择要收录的展品。
 
 ### 语法
 
@@ -1048,14 +1048,22 @@ freelog-cli exhibit policy template apply "<展品ID>" "<模板ID>" --name "消�
 
 ## exhibit add
 
-1.0.0-rc.2 可用本命令首次签入普通资源或资源合集。普通资源默认采用最新已发行版本，资源合集固定使用 `1.0.0`。使用 1.0.0 时，在 [Freelog Console](https://console.freelog.cn) 办理首次签入。完成后，可用 [exhibit list](#exhibit-list) 和 [exhibit show](#exhibit-show) 核对展品。
+将普通资源或资源合集首次签入本人节点。普通资源默认采用最新已发行版本，传入 `--version` 时须指定已发行的版本。资源合集固定使用 `1.0.0`。完成后，从结果取展品 ID，用 [exhibit list](#exhibit-list) 和 [exhibit show](#exhibit-show) 核对。
 
 普通资源签入后成为展品，资源合集签入后成为签约展品合集。授权、应用合同和支付见[办理入口](../常见任务示例/README.md#办理授权与支付)。
 
 ### 语法
 
 ```text
-freelog-cli exhibit add <source> [--node <id>] [--name <name>] [--title <title>] [--version <version>] [--sign-policy <resourceId=policyId>]
+freelog-cli exhibit add <source> [--node <id>] [--name <name>] [--title <title>] [--version <version>] [--sign-policy <resourceId=policyId>] [--yes] [--json]
 ```
+
+`<source>` 使用资源 ID 或完整授权标识。交互终端可按提示补充节点、展品标识和策略。用 JSON 提交时，先核对节点和授权条款，再显式提供 `--node`、`--name`、至少一条 `--sign-policy` 和 `--yes`。签入同一来源的多条策略时，重复传入 `--sign-policy`。
+
+```sh
+freelog-cli exhibit add "<资源ID>" --node "<节点ID>" --name "<展品标识>" --sign-policy "<资源ID>=<策略ID>" --yes --json
+```
+
+需要补签、应用已有合同或办理必要的上游授权时，按提示在 Console 处理。
 
 [节点与展品任务](../常见任务示例/节点与展品.md) · [展品签入排障](../参考与排障/故障排查与恢复.md#展品签入)
